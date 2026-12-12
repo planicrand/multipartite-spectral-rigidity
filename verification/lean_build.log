@@ -1,0 +1,857 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+[1/120] MultipartiteRigidityLean.AlgebraicSign: ok
+[2/120] MultipartiteRigidityLean.AlgebraicCurve: ok
+[3/120] Conjecture20.Arithmetic: ok
+[4/120] Conjecture20.Certificates: ok
+Conjecture20/Certificates.lean:94:15: warning: unused variable `N`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[5/120] MultipartiteRigidityLean.Principal: ok
+[6/120] MultipartiteRigidityLean.QuadraticJet: ok
+MultipartiteRigidityLean/QuadraticJet.lean:38:0: warning: automatically included section variable(s) unused in theorem 'MultipartiteRigidityLean.QuadraticJet.sub':
+  [ContinuousSMul ℝ R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ContinuousSMul ℝ R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MultipartiteRigidityLean/QuadraticJet.lean:49:0: warning: automatically included section variable(s) unused in theorem 'MultipartiteRigidityLean.QuadraticJet.rescale':
+  [IsTopologicalRing R]
+  [ContinuousSMul ℝ R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalRing R] [ContinuousSMul ℝ R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+
+[7/120] Conjecture20.Uniform: ok
+[8/120] MultipartiteRigidityLean.Rectangular: ok
+[9/120] Conjecture20.Model: ok
+Conjecture20/Model.lean:162:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Model.lean:167:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[10/120] MultipartiteRigidityLean.ExponentialJet: ok
+[11/120] Conjecture20.UniformProofChunks.Part00: ok
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+Conjecture20/UniformProofChunks/Part00.lean:33:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:72:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:75:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:104:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:107:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:136:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:139:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:168:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:171:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:200:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part00.lean:203:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[12/120] Conjecture20.DirectCharpoly: ok
+[13/120] MultipartiteRigidityLean.Scalar: ok
+MultipartiteRigidityLean/Scalar.lean:40:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/Scalar.lean:48:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/Scalar.lean:56:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/Scalar.lean:69:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/Scalar.lean:74:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/Scalar.lean:79:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[14/120] Conjecture20.CharpolyEval: ok
+[15/120] Conjecture20.PatternTable: ok
+Conjecture20/PatternTable.lean:130:7: warning: unused variable `hj`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[16/120] Conjecture20.UniformProofChunks.Part01: ok
+Conjecture20/UniformProofChunks/Part01.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part01.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[17/120] MultipartiteRigidityLean.CoreSizes: ok
+MultipartiteRigidityLean/CoreSizes.lean:11:60: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreSizes.lean:40:25: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+MultipartiteRigidityLean/CoreSizes.lean:40:25: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+MultipartiteRigidityLean/CoreSizes.lean:47:5: warning: unused variable `hD`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreSizes.lean:47:18: warning: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[18/120] Conjecture20.UniformProofChunks.Part02: ok
+Conjecture20/UniformProofChunks/Part02.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part02.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[19/120] Conjecture20.RootCount: ok
+Conjecture20/RootCount.lean:62:59: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/RootCount.lean:62:59: warning: 'decide' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/RootCount.lean:70:59: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/RootCount.lean:70:59: warning: 'decide' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/RootCount.lean:75:73: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/RootCount.lean:75:73: warning: 'decide' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/RootCount.lean:80:68: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/RootCount.lean:80:68: warning: 'decide' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/RootCount.lean:111:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:113:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:284:25: warning: `List.length_eq_zero` has been deprecated: use `List.length_eq_zero_iff` instead
+Conjecture20/RootCount.lean:310:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:312:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:463:34: warning: `List.length_pos` has been deprecated: use `List.length_pos_iff` instead
+Conjecture20/RootCount.lean:468:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:478:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:505:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/RootCount.lean:507:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[20/120] MultipartiteRigidityLean.Model: ok
+[21/120] Conjecture20.UniformProofChunks.Part03: ok
+Conjecture20/UniformProofChunks/Part03.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:155:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:158:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:184:67: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/UniformProofChunks/Part03.lean:187:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:184:67: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/UniformProofChunks/Part03.lean:213:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:216:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:244:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part03.lean:247:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[22/120] MultipartiteRigidityLean.Compression: ok
+[23/120] Conjecture20.UniformProofChunks.Part04: ok
+Conjecture20/UniformProofChunks/Part04.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:123:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:126:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:152:67: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/UniformProofChunks/Part04.lean:155:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:152:67: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/UniformProofChunks/Part04.lean:181:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:184:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:212:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:215:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:244:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part04.lean:247:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[24/120] Conjecture20.ShapeQuotient: ok
+Conjecture20/ShapeQuotient.lean:72:33: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/ShapeQuotient.lean:72:43: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/ShapeQuotient.lean:72:33: warning: 'split' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:72:43: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:163:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:164:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:164:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:164:4: warning: 'norm_num [Fin.val_ofNat']' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:164:34: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:176:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:177:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:177:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:177:34: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:190:86: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:191:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:191:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:191:34: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:215:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:255:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:255:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:256:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:255:46: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:260:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:260:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:261:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:260:46: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:266:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:266:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:267:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:266:47: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/ShapeQuotient.lean:331:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:336:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:424:60: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/ShapeQuotient.lean:508:5: warning: unused variable `hlen`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/ShapeQuotient.lean:508:55: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/ShapeQuotient.lean:513:152: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:513:167: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:518:5: warning: unused variable `hlen`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/ShapeQuotient.lean:518:55: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/ShapeQuotient.lean:524:116: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:550:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:569:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/ShapeQuotient.lean:588:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[25/120] MultipartiteRigidityLean.FiniteTemplates: ok
+[26/120] Conjecture20.UniformProofChunks.Part05: ok
+Conjecture20/UniformProofChunks/Part05.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:123:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:126:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:152:67: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/UniformProofChunks/Part05.lean:155:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:152:67: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/UniformProofChunks/Part05.lean:181:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:184:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:212:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:215:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:244:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part05.lean:247:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[27/120] Conjecture20.FiberBlocks: ok
+[28/120] Conjecture20.PrincipalSchur: ok
+[29/120] Conjecture20.UniformProofChunks.Part06: ok
+Conjecture20/UniformProofChunks/Part06.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part06.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[30/120] MultipartiteRigidityLean.Interlacing: ok
+MultipartiteRigidityLean/Interlacing.lean:52:35: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/Interlacing.lean:52:37: warning: unused variable `j`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/Interlacing.lean:52:56: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[31/120] Conjecture20.Compression: ok
+[32/120] Conjecture20.UniformProofChunks.Part07: ok
+Conjecture20/UniformProofChunks/Part07.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part07.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[33/120] MultipartiteRigidityLean.MultipartiteCriterion: ok
+MultipartiteRigidityLean/MultipartiteCriterion.lean:30:43: warning: try 'simp at hxz' instead of 'simpa using hxz'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+MultipartiteRigidityLean/MultipartiteCriterion.lean:35:43: warning: try 'simp at hyw' instead of 'simpa using hyw'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+[34/120] Conjecture20.Interlacing: ok
+Conjecture20/Interlacing.lean:18:35: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Interlacing.lean:18:37: warning: unused variable `j`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Interlacing.lean:18:56: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[35/120] MultipartiteRigidityLean.OrderedInterlacing: ok
+[36/120] Conjecture20.UniformProofChunks.Part08: ok
+Conjecture20/UniformProofChunks/Part08.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part08.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[37/120] Conjecture20.CliqueBound: ok
+Conjecture20/CliqueBound.lean:70:4: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/CliqueBound.lean:77:4: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/CliqueBound.lean:79:4: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+Conjecture20/CliqueBound.lean:70:4: warning: 'have he : (∑ i ∈ s, ∑ j ∈ s, (x i - x j) ^ 2) = 2 * ((s.card : ℝ) * ∑ i ∈ s, (x i) ^ 2 - mass s x ^ 2) :=
+  by
+  simp_rw [sub_sq, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  simp only [Finset.sum_const, nsmul_eq_mul]
+  simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
+  unfold mass
+  ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/CliqueBound.lean:77:4: warning: 'have hnon : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, (x i - x j) ^ 2 :=
+  Finset.sum_nonneg (fun i hi => Finset.sum_nonneg (fun j hj => sq_nonneg _))' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/CliqueBound.lean:79:4: warning: 'linarith' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+
+[38/120] Conjecture20.UniformProofChunks.Part09: ok
+Conjecture20/UniformProofChunks/Part09.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part09.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[39/120] Conjecture20.Classification: ok
+[40/120] Conjecture20.UniformProofChunks.Part10: ok
+Conjecture20/UniformProofChunks/Part10.lean:31:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:34:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:63:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:66:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:95:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:98:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:127:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:130:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:159:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/UniformProofChunks/Part10.lean:162:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[41/120] MultipartiteRigidityLean.QuadraticIndex: ok
+[42/120] Conjecture20.UniformProofChunks.Part11: ok
+[43/120] MultipartiteRigidityLean.Quotient: ok
+MultipartiteRigidityLean/Quotient.lean:28:22: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+MultipartiteRigidityLean/Quotient.lean:28:22: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+MultipartiteRigidityLean/Quotient.lean:40:22: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+MultipartiteRigidityLean/Quotient.lean:40:22: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+
+[44/120] Conjecture20.UniformProof: ok
+[45/120] MultipartiteRigidityLean.BlockExpansion: ok
+MultipartiteRigidityLean/BlockExpansion.lean:44:92: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[46/120] MultipartiteRigidityLean.ExactQuotient: ok
+[47/120] MultipartiteRigidityLean.NormIdentity: ok
+Try this: ring_nf
+MultipartiteRigidityLean/NormIdentity.lean:44:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/NormIdentity.lean:45:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/NormIdentity.lean:45:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[48/120] MultipartiteRigidityLean.RankEstimate: ok
+[49/120] MultipartiteRigidityLean.DeterminantBound: ok
+[50/120] MultipartiteRigidityLean.OptimizerCore: ok
+MultipartiteRigidityLean/OptimizerCore.lean:39:30: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+MultipartiteRigidityLean/OptimizerCore.lean:39:30: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+MultipartiteRigidityLean/OptimizerCore.lean:104:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[51/120] Conjecture20.RankProfile: ok
+Conjecture20/RankProfile.lean:288:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[52/120] MultipartiteRigidityLean.OptimizerColumns: ok
+[53/120] MultipartiteRigidityLean.ScaledQuotientJet: ok
+MultipartiteRigidityLean/ScaledQuotientJet.lean:79:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[54/120] Conjecture20.Bridges: ok
+Conjecture20/Bridges.lean:133:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:197:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:198:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:200:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:257:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:348:89: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:349:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:349:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:353:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:360:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:349:6: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/Bridges.lean:416:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:416:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:416:56: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/Bridges.lean:448:23: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Conjecture20/Bridges.lean:515:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:521:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:631:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:695:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:698:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:747:16: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/Bridges.lean:1479:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1488:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1500:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1545:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1675:61: warning: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:1678:5: warning: unused variable `hnear`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:1738:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1753:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1782:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1793:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1811:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1840:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1850:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1872:2: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/Bridges.lean:1895:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1895:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:1895:46: warning: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Conjecture20/Bridges.lean:1977:5: warning: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:1994:19: warning: unused variable `hvw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:2022:63: warning: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:2024:35: warning: unused variable `hnear`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:2028:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2029:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2038:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2110:5: warning: unused variable `hcert`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Conjecture20/Bridges.lean:2160:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2189:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2191:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2193:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conjecture20/Bridges.lean:2195:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[55/120] MultipartiteRigidityLean.TailEnergy: ok
+[56/120] MultipartiteRigidityLean.Spectrum: ok
+MultipartiteRigidityLean/Spectrum.lean:80:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[57/120] MultipartiteRigidityLean.TraceIdentity: ok
+MultipartiteRigidityLean/TraceIdentity.lean:61:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[58/120] Conjecture20.Main: ok
+'Conjecture20.conjecture20_canonical' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+
+[59/120] MultipartiteRigidityLean.BalancedSpectrum: ok
+[60/120] Conjecture20: ok
+[61/120] MultipartiteRigidityLean.EigenvalueBound: ok
+[62/120] MultipartiteRigidityLean.EdgeEstimate: ok
+[63/120] MultipartiteRigidityLean.Transfer: ok
+[64/120] MultipartiteRigidityLean.RankReduction: ok
+[65/120] MultipartiteRigidityLean.Twins: ok
+[66/120] MultipartiteRigidityLean.RankTail: ok
+MultipartiteRigidityLean/RankTail.lean:87:42: warning: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[67/120] MultipartiteRigidityLean.ColumnBasis: ok
+[68/120] MultipartiteRigidityLean.DistanceEnergy: ok
+MultipartiteRigidityLean/DistanceEnergy.lean:114:24: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/DistanceEnergy.lean:114:59: warning: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[69/120] MultipartiteRigidityLean.SmallClasses: ok
+[70/120] MultipartiteRigidityLean.CliqueExclusion: ok
+[71/120] MultipartiteRigidityLean.UnitException: ok
+[72/120] MultipartiteRigidityLean.ZeroSumDistance: ok
+[73/120] MultipartiteRigidityLean.ObstructionThreshold: ok
+[74/120] UnifiedSpectralRigidityLean.TaylorRemainders: ok
+[75/120] MultipartiteRigidityLean.MatrixPerturbation: ok
+MultipartiteRigidityLean/MatrixPerturbation.lean:92:37: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+[76/120] UnifiedSpectralRigidityLean.Tails: ok
+[77/120] UnifiedSpectralRigidityLean.TraceParity: ok
+[78/120] MultipartiteRigidityLean.ObstructionExclusion: ok
+[79/120] MultipartiteRigidityLean.MatrixEigenlistBridge: ok
+[80/120] UnifiedSpectralRigidityLean.TraceZero: ok
+[81/120] MultipartiteRigidityLean.LargeClasses: ok
+[82/120] MultipartiteRigidityLean.RankOneSwap: ok
+[83/120] MultipartiteRigidityLean.PartCount: ok
+[84/120] MultipartiteRigidityLean.SchurThreshold: ok
+[85/120] MultipartiteRigidityLean.CoreDensity: ok
+MultipartiteRigidityLean/CoreDensity.lean:184:30: warning: unused variable `hy`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreDensity.lean:185:7: warning: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreDensity.lean:233:7: warning: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreDensity.lean:233:30: warning: unused variable `hy`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreDensity.lean:234:7: warning: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+MultipartiteRigidityLean/CoreDensity.lean:251:51: warning: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[86/120] MultipartiteRigidityLean.CoreMass: ok
+MultipartiteRigidityLean/CoreMass.lean:211:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[87/120] MultipartiteRigidityLean.QuotientSpectrum: ok
+MultipartiteRigidityLean/QuotientSpectrum.lean:38:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[88/120] MultipartiteRigidityLean.SecondRotation: ok
+[89/120] MultipartiteRigidityLean.CorePair: ok
+MultipartiteRigidityLean/CorePair.lean:76:36: warning: unused variable `hD`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+
+[90/120] MultipartiteRigidityLean.MixedPart: ok
+[91/120] MultipartiteRigidityLean.SpectrumPadding: ok
+[92/120] MultipartiteRigidityLean.TemplateRecovery: ok
+[93/120] MultipartiteRigidityLean.LimitBlocks: ok
+MultipartiteRigidityLean/LimitBlocks.lean:17:17: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+MultipartiteRigidityLean/LimitBlocks.lean:17:17: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+MultipartiteRigidityLean/LimitBlocks.lean:105:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/LimitBlocks.lean:168:14: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+MultipartiteRigidityLean/LimitBlocks.lean:168:14: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+MultipartiteRigidityLean/LimitBlocks.lean:168:14: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+[94/120] MultipartiteRigidityLean.UniformIncidence: ok
+[95/120] MultipartiteRigidityLean.ClusterModel: ok
+[96/120] UnifiedSpectralRigidityLean.TripartiteBridge: ok
+UnifiedSpectralRigidityLean/TripartiteBridge.lean:39:41: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+UnifiedSpectralRigidityLean/TripartiteBridge.lean:64:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[97/120] MultipartiteRigidityLean.StructuralStability: ok
+MultipartiteRigidityLean/StructuralStability.lean:45:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[98/120] MultipartiteRigidityLean.PaddedDistance: ok
+MultipartiteRigidityLean/PaddedDistance.lean:162:51: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+[99/120] MultipartiteRigidityLean.DistanceLimits: ok
+[100/120] MultipartiteRigidityLean.GroupedSpectrum: ok
+[101/120] MultipartiteRigidityLean.FullColumn: ok
+MultipartiteRigidityLean/FullColumn.lean:72:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[102/120] MultipartiteRigidityLean.AlgebraicLimits: ok
+[103/120] MultipartiteRigidityLean.ContinuousTemplates: ok
+MultipartiteRigidityLean/ContinuousTemplates.lean:143:79: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+MultipartiteRigidityLean/ContinuousTemplates.lean:160:53: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+
+[104/120] MultipartiteRigidityLean.AbsorptionWitness: ok
+[105/120] MultipartiteRigidityLean.AbsorbTemplate: ok
+[106/120] MultipartiteRigidityLean.MiddleColumn: ok
+MultipartiteRigidityLean/MiddleColumn.lean:71:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/MiddleColumn.lean:172:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[107/120] MultipartiteRigidityLean.ReducedOptimizer: ok
+[108/120] UnifiedSpectralRigidityLean.RealRelaxation: ok
+Try this: ring_nf
+UnifiedSpectralRigidityLean/RealRelaxation.lean:83:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+UnifiedSpectralRigidityLean/RealRelaxation.lean:102:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+UnifiedSpectralRigidityLean/RealRelaxation.lean:108:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this: ring_nf
+UnifiedSpectralRigidityLean/RealRelaxation.lean:195:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[109/120] MultipartiteRigidityLean.TemplateReduction: ok
+[110/120] MultipartiteRigidityLean.ReducedGraphs: ok
+[111/120] MultipartiteRigidityLean.Nearest: ok
+[112/120] MultipartiteRigidityLean.Cospectrality: ok
+[113/120] MultipartiteRigidityLean.SpareCubic: ok
+MultipartiteRigidityLean/SpareCubic.lean:69:19: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+MultipartiteRigidityLean/SpareCubic.lean:69:19: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+MultipartiteRigidityLean/SpareCubic.lean:112:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MultipartiteRigidityLean/SpareCubic.lean:116:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[114/120] MultipartiteRigidityLean.FiniteComparison: ok
+[115/120] MultipartiteRigidityLean.BipartiteScope: ok
+Try this: ring_nf
+MultipartiteRigidityLean/BipartiteScope.lean:109:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[116/120] MultipartiteRigidityLean.CubicDistance: ok
+[117/120] UnifiedSpectralRigidityLean.ArithmeticSeparation: ok
+UnifiedSpectralRigidityLean/ArithmeticSeparation.lean:52:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+UnifiedSpectralRigidityLean/ArithmeticSeparation.lean:169:4: warning: 'change (R ^ 2 * a ^ 2) * _ = _' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+UnifiedSpectralRigidityLean/ArithmeticSeparation.lean:194:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+UnifiedSpectralRigidityLean/ArithmeticSeparation.lean:312:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+[118/120] MultipartiteRigidityLean: ok
+[119/120] UnifiedSpectralRigidityLean.Manuscript: ok
+[120/120] UnifiedSpectralRigidityLean: ok
+120 final source modules compiled.

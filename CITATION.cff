@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use the manuscript or its Lean companion, please cite this release."
+title: "Spectral rigidity, sharp rank gaps and exact cospectrality of balanced complete multipartite graphs"
+authors:
+  - family-names: Murakami
+    given-names: Teruaki
+version: "0.3.0"
+date-released: 2026-12-12
+url: "https://github.com/planicrand/multipartite-spectral-rigidity"
+preferred-citation:
+  type: unpublished
+  title: "Spectral rigidity, sharp rank gaps and exact cospectrality of balanced complete multipartite graphs"
+  authors:
+    - family-names: Murakami
+      given-names: Teruaki
+  year: 2026
+  version: "0.3"
+  url: "https://github.com/planicrand/multipartite-spectral-rigidity"

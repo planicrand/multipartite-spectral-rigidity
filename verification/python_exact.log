@@ -1,0 +1,36 @@
+Python 3.12.16 SymPy 1.14.0
+rank certificate: 5 34 9 min E: 74421/125000 min 2max: 309/250
+rank certificate: 6 156 57 min E: 197453/250000 min 2max: 473/250
+additional patterns: [(0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 0, 0), (0, 1, 0, 1)]
+weighted exclusion: [3, 3, 3, 2] [1, 0, -33, -54, 54]
+weighted exclusion: [3, 3, 3, 1, 1] [1, 0, -33, -54, 63, 0]
+finite: 3 77 H upper (Fraction(1221, 1000), Fraction(575823, 1000000)) min margins 103/1000 146343/1000000
+finite: 4 275 H upper (Fraction(1161, 1000), Fraction(538923, 1000000)) min margins 29/250 79309/500000
+finite: 5 713 H upper (Fraction(1127, 1000), Fraction(522579, 1000000)) min margins 19/20 285287/500000
+finite: 6 1575 H upper (Fraction(221, 200), Fraction(514179, 1000000)) min margins 983/1000 941/1600
+finite: 7 89 H upper (Fraction(1089, 1000), Fraction(101741, 200000)) min margins 201/200 598381/1000000
+finite: 8 120 H upper (Fraction(539, 500), Fraction(50577, 100000)) min margins 1023/1000 607743/1000000
+finite: 9 155 H upper (Fraction(1069, 1000), Fraction(100757, 200000)) min margins 259/250 306637/500000
+finite: 10 195 H upper (Fraction(1063, 1000), Fraction(503343, 1000000)) min margins 1047/1000 123667/200000
+finite: 11 239 H upper (Fraction(529, 500), Fraction(251173, 500000)) min margins 132/125 155809/250000
+finite: 12 288 H upper (Fraction(263, 250), Fraction(125123, 250000)) min margins 133/125 313493/500000
+finite: 13 341 H upper (Fraction(131, 125), Fraction(24993, 50000)) min margins 107/100 314717/500000
+finite: 14 399 H upper (Fraction(209, 200), Fraction(500319, 1000000)) min margins 269/250 315957/500000
+finite: 15 461 H upper (Fraction(521, 500), Fraction(249933, 500000)) min margins 1081/1000 634371/1000000
+finite: 16 528 H upper (Fraction(1039, 1000), Fraction(499527, 1000000)) min margins 217/200 635607/1000000
+finite: 17 599 H upper (Fraction(1037, 1000), Fraction(499287, 1000000)) min margins 136/125 2547/4000
+finite: 18 675 H upper (Fraction(259, 250), Fraction(25001, 50000)) min margins 1091/1000 127609/200000
+finite: 19 755 H upper (Fraction(517, 500), Fraction(249903, 500000)) min margins 219/200 640341/1000000
+finite: 20 840 H upper (Fraction(1031, 1000), Fraction(498639, 1000000)) min margins 549/500 80183/125000
+finite: 21 929 H upper (Fraction(1031, 1000), Fraction(499539, 1000000)) min margins 1099/1000 641527/1000000
+finite: 22 1023 H upper (Fraction(1029, 1000), Fraction(499353, 1000000)) min margins 1103/1000 643803/1000000
+finite: 23 1121 H upper (Fraction(257, 250), Fraction(124809, 250000)) min margins 221/200 644849/1000000
+finite: 24 1224 H upper (Fraction(1027, 1000), Fraction(499179, 1000000)) min margins 221/200 643901/1000000
+finite: 25 1331 H upper (Fraction(513, 500), Fraction(49907, 100000)) min margins 277/250 161527/250000
+finite: 26 1443 H upper (Fraction(513, 500), Fraction(49999, 100000)) min margins 1109/1000 646159/1000000
+finite: 27 1559 H upper (Fraction(128, 125), Fraction(124729, 250000)) min margins 139/125 162091/250000
+finite: 28 1680 H upper (Fraction(1023, 1000), Fraction(498867, 1000000)) min margins 139/125 2589/4000
+finite: 29 1805 H upper (Fraction(1023, 1000), Fraction(99959, 200000)) min margins 1113/1000 129459/200000
+GLOBAL FINITE MARGINS: [(Fraction(103, 1000), 3, 'tri', (2, 3, 4)), (Fraction(146343, 1000000), 3, 'tri', (2, 3, 4))]
+infinite: 55 single witnesses: 52; joint witnesses: 3
+ALL CERTIFICATES PASSED

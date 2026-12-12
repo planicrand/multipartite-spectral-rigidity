@@ -1,0 +1,6 @@
+.lake/
+# Verification logs are intentionally included in the release.
+__pycache__/
+paper/*.log
+paper/*.aux
+paper/*.out

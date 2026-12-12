@@ -1,0 +1,4 @@
+Exact real relaxation endpoint and comparison identity: passed.
+1000 seeded rational template checks: trace, even lattice and norm identity passed.
+147 exact direct checks of real-relaxation minimizer: passed.
+These checks supplement, not replace, the analytical proof.

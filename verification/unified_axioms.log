@@ -1,0 +1,51 @@
+'UnifiedSpectralRigidityLean.principal_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.tailEnergy_induced_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.tailMass_induced_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.rank_gap_from_two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.two_thirds_lt_sharpRankSixConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnifiedSpectralRigidityLean.finite_tail_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.finite_energy_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.balanced_models_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.spare_models_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.tripartite_exact' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'UnifiedSpectralRigidityLean.eventual_exact_cospectrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.uniform_structural_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.spare_attains_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.cospectrality_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.cospectrality_eventually_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.quotient_ordered_spectrum_cluster_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultipartiteRigidityLean.template_l1_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.template_sqL2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.finite_template_minimizers_eventually_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultipartiteRigidityLean.reduced_l2_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.limit_two_distance_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultipartiteRigidityLean.four_part_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjecture20.close_rank' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Conjecture20.conjecture20_canonical' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'UnifiedSpectralRigidityLean.topShift_integral_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.projected_frobenius_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.centeredBlock_integral_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.limitSqL2_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.limiting_arithmetic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.eventually_sqL2_margin_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.eventually_l1_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.projectedCost_completeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.projectedCost_real_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.projectedCost_real_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.real_endpoint_gt_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.adjacency_spectrum_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.spectral_distances_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.exp_rotation_cubic_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.sqrt_part_quartic_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.square_sub_self_two_mul' depends on axioms: [propext, Quot.sound]
+'UnifiedSpectralRigidityLean.trace_square_sub_trace_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnifiedSpectralRigidityLean.limitSqL2_even_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
