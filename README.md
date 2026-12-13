@@ -1,4 +1,20 @@
-# UnifiedSpectralRigidityLean v0.3
+# Spectral rigidity of balanced complete multipartite graphs
+
+## Preprint v0.5 and Lean Checkpoint 14
+
+* Teruaki Murakami, *Spectral rigidity and the nearest-neighbour transition of balanced complete multipartite graphs*, revised preprint v0.5 (13 December 2026). [PDF](paper/v0.5/paper.pdf) · [LaTeX](paper/v0.5/paper.tex).
+* The verified companion is `import UnifiedSpectralRigidityLean.V05`. Its [final declarations](UnifiedSpectralRigidityLean/V05/Final.lean) include `joint_stability`, `joint_sq_limit`, `joint_phase`, and `exact_threshold`.
+* The [build and audit logs](verification/) record a successful Lean 4.19.0 build and 582 audited declarations. All audited dependencies are within `propext`, `Classical.choice`, and `Quot.sound`. This audit is for V05, not a claim that every older numerical certificate or every sentence of the manuscript was formalized.
+
+To reproduce the Checkpoint 14 verification from the repository root:
+
+```sh
+lake exe cache get
+bash verify_v05.sh --check-open
+```
+
+## Previous release (v0.3)
+
 Lean companion to *Unified Spectral Rigidity*, manuscript revision v0.3.
 [Read the preprint PDF](paper/paper.pdf) or its [LaTeX source](paper/paper.tex).
 The two original development namespaces are preserved so earlier theorem

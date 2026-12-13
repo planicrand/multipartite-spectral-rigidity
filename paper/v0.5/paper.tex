@@ -1,0 +1,1030 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,longtable,microtype,xcolor}
+\usepackage[margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Hn}{H_{3,n}}
+\newcommand{\Kn}{T_{3,n}}
+\newcommand{\cs}{\operatorname{cs}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Spectral rigidity and the nearest-neighbour transition\\of balanced complete multipartite graphs}
+\author{Teruaki Murakami}
+\date{Revised preprint v0.5 --- 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T_{r,n}$ be the complete $r$-partite graph with $n$ vertices in each part. We determine its nearest nonisomorphic adjacency spectrum for the squared Euclidean distance when both $r$ and $n$ are sufficiently large, with no restriction on their ratio: the unique nearest graph is $H_{r,n}=\overline{K_{n-1}}\vee(K_1\cup T_{r-1,n})$ if $r\le2n-4$, and the single-edge deletion of $T_{r,n}$ if $r\ge2n-3$. In particular, for all sufficiently large $r$, the least eventual threshold in $n$ for $H_{r,n}$ is exactly $\lfloor(r+3)/2\rfloor+1$. The proof uses a packing of induced three-vertex paths in the complement to derive dimension-independent structural stability: bounded absolute spectral distance forces a complete multipartite core with a bounded number of exceptions and bounded total part-size deviation, uniformly in $r,n$. A joint limiting formula on fixed finite integer matrices reduces every competitor at squared distance at most two to six explicit graph families or the target. Uniform analytic comparison then determines the transition. For fixed $r\ge3$, we also determine the eventual nearest graph for both Manhattan and squared Euclidean distances, with limits $2(r-2)/(r-1)$ and $2(r-2)^2/(r-1)^2$, and the eventual second-nearest graph for the squared distance, with sharp limiting separation $2(r-2)/(r(r-1)^2)$. The finite tripartite verification and low-rank gaps, overlapping with earlier public work, are retained as independent checks in the appendices. The general theorems are analytical and do not depend on those certificates.
+\end{abstract}
+\noindent\textbf{Keywords:} adjacency spectrum; spectral distance; graph rank; complete multipartite graphs; spectral perturbation; exact computation.\\
+\textbf{MSC 2020:} 05C50, 15A18, 15A03.
+\section{Introduction and statements}
+All graphs are finite, simple and undirected; $A(G)$ denotes the adjacency matrix. For an $N$-vertex graph $G$, write $\lambda_1(G)\ge\cdots\ge\lambda_N(G)$ for its adjacency eigenvalues, with multiplicity. For graphs of equal order set
+\begin{equation}\label{eq:dist}
+ d_p(G,F)=\sum_{i=1}^N |\lambda_i(G)-\lambda_i(F)|^p,\qquad
+ \cs_p(F)=\min_{G\not\cong F,\ |V(G)|=|V(F)|}d_p(G,F).
+\end{equation}
+In particular, $d_2$ is the \emph{squared} Euclidean distance. Its square root, not $d_2$, is a metric on ordered spectra. We do not restrict the competing graphs to connected or multipartite graphs.
+
+Spectral distance and cospectrality have been studied in \cite{js,az,ajo}. Abdollahi and Zakeri \cite{az} formulated conjectures for balanced complete tripartite graphs and cocktail party graphs. Jovanovi\'c, Sedlar and \v{S}krekovski \cite{jss2,jss3} disproved the tripartite conjectures using a rank-four graph; they obtained the corresponding asymptotic upper bounds $1$ and $1/2$. Their work also studies the restricted class of complete multipartite graphs with possible isolated vertices. Their later cocktail party paper \cite{cp} concerns a different regime, with part size two rather than a fixed number of parts. The elementary rank and twin reduction tools used below are classical; compare Kotlov and Lov\'asz \cite{kl} and the one-positive-eigenvalue characterization of Smith \cite{smith}. Our contribution is the combination of a uniform structural statement with a limiting optimization over \emph{all} competing graphs, and the explicit solution of that optimization for each fixed number of parts.
+
+Let $T_{r,n}=K_{n,\ldots,n}$ ($r$ parts). Define $H_{r,n}$ by taking $K_{n-1,n,\ldots,n}$ and adjoining a single vertex adjacent to every vertex in the first part and no other vertex. Equivalently, using $\vee$ for graph join,
+\[
+ H_{r,n}=\overline{K_{n-1}}\vee(K_1\cup T_{r-1,n}).
+\]
+For $r=3$ this is the candidate introduced in \cite{jss2,jss3}.
+
+\begin{theorem}[Joint nearest-neighbour transition]\label{thm:phase}
+There exist absolute integers $r_0,n_0$ such that for every $r\ge r_0$ and $n\ge n_0$, the unique minimizer of the squared Euclidean spectral distance among graphs nonisomorphic to $T_{r,n}$ is
+\[
+ \begin{cases}
+ H_{r,n}, & r\le 2n-4,\\
+ E^-_{r,n}:=T_{r,n}-e, & r\ge 2n-3,
+ \end{cases}
+\]
+where $e$ is any edge of the balanced complete multipartite graph. Consequently, if $n_*^{(2)}(r)$ denotes the least integer $N\ge2$ for which $H_{r,n}$ is the unique squared-distance minimizer for every $n\ge N$, then for all sufficiently large $r$,
+\[
+ \boxed{n_*^{(2)}(r)=\left\lfloor\frac{r+3}{2}\right\rfloor+1},
+ \qquad \lim_{r\to\infty}\frac{n_*^{(2)}(r)}r=\frac12.
+\]
+Uniqueness is always understood up to graph isomorphism.
+\end{theorem}
+\begin{theorem}[Dimension-independent structural stability]\label{thm:jointstructure}
+For every $D>0$ there are constants $C_D,r_D,n_D$ depending only on $D$ such that if $r\ge r_D$, $n\ge n_D$, $|V(G)|=rn$ and $d_2(G,T_{r,n})\le D^2$, then $G$ admits an exceptional set $X$ of size $h\le C_D$ whose deletion leaves a complete $r$-partite graph with nonempty parts of sizes $n+\alpha_i$. One has $\sum_i|\alpha_i|\le C_D$. Every exceptional vertex is complete or anticomplete to each part, and its number $k_x$ of neighbouring parts satisfies $\min(k_x,r-k_x)\le C_D$.
+\end{theorem}
+
+The joint theorem is stronger than a comparison of two proposed candidates: it optimizes over all graphs of the given order. The absolute lower bounds $r_0,n_0$ are not evaluated numerically. The following fixed-$r$ results complement it, including the second-nearest problem and the Manhattan distance.
+
+\begin{theorem}[Eventual exact cospectrality]\label{thm:main}
+For each fixed integer $r\ge3$ there is an integer $n_*(r)$ such that for all $n\ge n_*(r)$ and both $p=1,2$,
+\[
+ \cs_p(T_{r,n})=d_p(H_{r,n},T_{r,n}),
+\]
+and $H_{r,n}$ is the unique minimizer up to graph isomorphism. Moreover, writing $s_r=(r-2)/(r-1)$,
+\[
+ \lim_{n\to\infty}\cs_1(T_{r,n})=2s_r,\qquad
+ \lim_{n\to\infty}\cs_2(T_{r,n})=2s_r^2.
+\]
+\end{theorem}
+This result alone does not give a uniform threshold. Theorem~\ref{thm:phase} determines the eventual squared-distance threshold for sufficiently large $r$; no all-$r,n$ Manhattan claim is made.
+
+\begin{theorem}[Uniform structural stability]\label{thm:structure}
+Fix an integer $r\ge3$ and $D>0$. There are constants $C=C(r,D)$ and $n_0=n_0(r,D)$ such that if $n\ge n_0$, $|V(G)|=rn$ and $d_2(G,T_{r,n})\le D^2$, then $G$ has a set $X$ of at most $C$ vertices with the following properties:
+\begin{enumerate}
+\item $G-X$ is a complete $r$-partite graph with nonempty parts of sizes $n+\alpha_i$, where $\alpha_i\in\Z$ and $|\alpha_i|\le C$.
+\item Each vertex of $X$ is adjacent either to all or to none of the vertices of each part of $G-X$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Eventual second-nearest graph]\label{thm:second}
+Write $I_{r,n}=K_{n-1,n+1,n,\ldots,n}$ for the imbalanced complete multipartite graph. For each fixed $r\ge3$ and all sufficiently large $n$, the unique minimizer of $d_2(G,T_{r,n})$ among graphs isomorphic to neither $T_{r,n}$ nor $H_{r,n}$ is $I_{r,n}$, up to isomorphism. Moreover,
+\[
+ \lim_{n\to\infty} d_2(I_{r,n},T_{r,n})=\frac{2(r-2)}r.
+\]
+The sharp gap between the first two nontrivial limiting squared distances is
+\[
+ \Delta_r=\frac{2(r-2)}{r(r-1)^2}.
+\]
+\end{theorem}
+
+\begin{theorem}[A growing-part obstruction]\label{thm:obstruction}
+Let $n_*^{(2)}(r)$ be the least integer $N\ge2$ such that $H_{r,n}$ uniquely minimizes the squared distance for every $n\ge N$. Then, for all sufficiently large $r$,
+\[
+ n_*^{(2)}(r)\ge \left\lfloor\frac{r+3}{2}\right\rfloor+1,
+ \qquad \liminf_{r\to\infty}\frac{n_*^{(2)}(r)}r\ge\frac12.
+\]
+In particular, an all-$r,n$ extension of Theorem~\ref{thm:main} is false for the squared distance. Already $(r,n)=(6,3)$ is a counterexample, as shown in Section~\ref{sec:growing}.
+\end{theorem}
+
+\paragraph{Relation to earlier public work.} In version 2 of \cite{jss2}, the authors proposed Conjecture 20 and Problem 21; both were omitted in version 3 \cite{jss3}. Fang's preprint \cite{fang}, dated 24 November 2026, states the tripartite nearest-graph theorem for both distances and the rank restriction of Problem 21. The public repository \cite{daksh} states the same nearest-graph results and the sharp rank-six constant, and also reports a rank-five lower bound. The repository describes its manuscripts as candidate proofs. Its precise first-publication date and the full proofs of these works have not been independently established here; the overlap of the stated results is clear. These records were brought to our attention after the previous version (12 December 2026). We do not claim priority for the tripartite theorem or rank-six gap, and retain our independently developed verification in the appendices. The principal contributions here concern the joint transition and uniform stability, together with the fixed-$r$ optimization, not the rediscovery of the tripartite result.
+
+Sections 2--7 develop the fixed-part theory and the two-candidate obstruction. Sections~\ref{sec:jointstructure}--\ref{sec:jointcompare} prove dimension-independent stability, the six-family reduction, and the global transition. The earlier computer-assisted tripartite argument and sharp rank gaps are collected in the appendices, with the original exact certificates. Neither is required for the general eventual results.
+\section{Finite reduction for spectral tails}\label{sec:tails}
+Denote the positive eigenvalues by $a_1\ge a_2\ge\cdots>0$ and the magnitudes of negative eigenvalues by $b_1\ge b_2\ge\cdots>0$, with zero padding. Set
+\[
+ E_{r,s}(G)=\sum_{i>r}a_i^2+\sum_{j>s}b_j^2,\qquad E=E_{1,2},\qquad
+ L(G)=2\max\left\{\sum_{i\ge2}a_i,\sum_{j\ge3}b_j\right\}.
+\]
+\begin{lemma}[Principal submatrix selection]\label{tri:lem:principal}
+Let $A$ be real symmetric with $\rank A\geq k\geq1$. Then $A$ has a nonsingular principal submatrix of order $k$ or $k+1$.
+\end{lemma}
+\begin{proof}
+Start with the empty principal submatrix. If a nonsingular principal block $B$ has order less than $k$, write the matrix in block form $\left(\begin{smallmatrix} B&C\\ C^T&D\end{smallmatrix}\right)$ and form $S=D-C^TB^{-1}C$ (with the obvious interpretation for the empty block). The rank identity $\rank A=\rank B+\rank S$ implies $S\ne0$. If some $s_{ii}\ne0$, enlarge $B$ by the corresponding index. Otherwise some $s_{ij}\ne0$, and the principal block of $S$ on $i,j$ has determinant $-s_{ij}^2$. In either case the enlarged block of $A$ is nonsingular, by the determinant identity for Schur complements. Each enlargement adds one or two indices. Stop at the first order at least $k$.
+\end{proof}
+This property belongs to the theory of principal rank characteristic sequences; see, for example, \cite{PR}. We include its proof for clarity.
+\begin{lemma}[Interlacing]\label{tri:lem:mono}
+If $F$ is induced in $G$, then $a_i(F)\leq a_i(G)$ and $b_j(F)\leq b_j(G)$ for all $i,j$, with zero padding. Thus $E_{r,s}(F)\leq E_{r,s}(G)$. The same holds for $L(F)\leq L(G)$.
+\end{lemma}
+\begin{proof}Apply Cauchy interlacing to $A(G)$ and $-A(G)$ and take the positive part of each ordered eigenvalue. The sums and the maximum preserve the inequalities.\end{proof}
+\begin{theorem}[Finite tail optimization]\label{tri:thm:finite}
+For integers $r,s\geq0$ and $k>r+s$, one has
+\[
+ \inf_{\rank A(G)\geq k}E_{r,s}(G)
+ =\min_{\substack{|V(F)|\in\{k,k+1\}\\ \det A(F)\ne0}} E_{r,s}(F)>0.
+\]
+The equality of infimum and minimum also holds for any functional monotone under induced subgraphs (with no positivity assertion in that generality).
+\end{theorem}
+\begin{proof}
+Lemma \ref{tri:lem:principal} supplies an induced nonsingular graph of the indicated order, and Lemma \ref{tri:lem:mono} bounds the functional below by its value on that graph. Conversely each graph in the finite minimum is an admissible graph in the infimum. A nonsingular graph of order at least $k>r+s$ has at least one eigenvalue in the tail. There are finitely many such graphs, so the minimum of the positive values is positive.
+\end{proof}
+\begin{remark}\label{rem:exactrank}
+A real symmetric matrix of rank $m$ has a nonsingular principal submatrix of order exactly $m$. Indeed the coefficient of $X^{N-m}$ in its characteristic polynomial is, up to sign, the product of its nonzero eigenvalues, and also the sum of its principal minors of order $m$ (up to the same sign). This observation will be used for a bound on the full rank, while Lemma~\ref{tri:lem:principal} is used for fixed rank thresholds.
+\end{remark}
+\section{Uniform structural stability}\label{sec:structure}
+For a graph $G$, write its positive eigenvalues as $a_1\ge a_2\ge\cdots>0$ and the magnitudes of its negative eigenvalues as $b_1\ge b_2\ge\cdots>0$, padding these lists with zeros when useful. Define
+\[
+ E_r(G)=\sum_{i\ge2}a_i^2+\sum_{j\ge r}b_j^2.
+\]
+This is $E_{1,r-1}(G)$ from Section~\ref{sec:tails}; its monotonicity follows from Lemma~\ref{tri:lem:mono}. Also
+\begin{equation}\label{eq:targets}
+ \spec(T_{r,n})=\{(r-1)n,0^{(rn-r)},(-n)^{(r-1)}\}.
+\end{equation}
+When $n>D$ and $d_2(G,T_{r,n})\le D^2$, the first and last $r-1$ eigenvalues have the indicated signs, and $E_r(G)\le D^2$.
+
+\begin{lemma}[Bounded rank]\label{lem:rank}
+For fixed $r,D$, there exists $R=R(r,D)$ such that $E_r(G)\le D^2$ implies $\rank A(G)\le R$.
+\end{lemma}
+\begin{proof}
+Write $m=\rank A(G)$. By Remark~\ref{rem:exactrank}, there is an induced $m$-vertex subgraph $F$ with nonsingular adjacency matrix. If $m\le r$, there is nothing to show. Otherwise $|\det A(F)|\ge1$. Discard the largest positive eigenvalue, if present, and the $r-1$ most negative eigenvalues, or all if fewer are present. If fewer than $r$ eigenvalues have been discarded, discard arbitrary additional eigenvalues until exactly $r$ are discarded. The remaining $m-r$ eigenvalues have sum of squares at most $D^2$, and the discarded eigenvalues have magnitude at most $m$. By AM--GM,
+\begin{equation}\label{eq:rank}
+ 1\le m^{2r}\left(\frac{D^2}{m-r}\right)^{m-r}.
+\end{equation}
+For fixed $r,D$ the right side tends to zero as $m\to\infty$, giving the required bound. One can choose $R$ effectively: for $k=m-r\ge\max\{r,2D^2\}$ the right side is at most $(2k)^{2r}2^{-k}$, which is eventually decreasing to zero.
+\end{proof}
+
+\begin{lemma}[Twin reduction and large classes]\label{lem:large}
+Under the assumptions of Theorem~\ref{thm:structure}, one can delete at most $2^R(L-1)$ vertices so that the remaining graph is a complete multipartite graph with at most $r$ nonempty parts, together with isolated vertices. Here $R$ is from Lemma~\ref{lem:rank} and $L$ is any positive integer with $L>64D$.
+\end{lemma}
+\begin{proof}
+A binary matrix of rank at most $R$ has at most $2^R$ distinct rows: their entries in a column basis determine all other entries. In an adjacency matrix, equal rows correspond to independent vertices with identical open neighborhoods. Between any two such classes all edges or no edges are present. Delete classes of size less than $L$; denote by $Q$ the simple quotient graph of the remaining classes.
+
+We recall a useful elementary form of Smith's characterization. If a graph is not a complete multipartite graph together with isolates (allowing the edgeless graph), it has an induced $2K_2$, $P_4$, or paw (a triangle with one pendant vertex). Indeed, two nontrivial components give $2K_2$. Otherwise in the unique nontrivial component, failure of the complete multipartite condition gives a vertex $x$ nonadjacent to both ends of an edge $yz$ (nonadjacency, with equality included, fails to be transitive). A shortest path from $x$ to $\{y,z\}$ of length at least three gives an induced $P_4$. If it has length two, the intermediate vertex is adjacent to one or both of $y,z$, giving an induced $P_4$ or paw, respectively. The three four-vertex graphs have nonsingular adjacency matrices and at least two positive eigenvalues: $2K_2$ has spectrum $\{1,1,-1,-1\}$, $P_4$ has polynomial $x^4-3x^2+1$, and the paw has polynomial $x^4-4x^2-2x+1$ (positive roots in $(0,1)$ and $(1,4)$). The determinant bound gives magnitude at least $4^{-3}$ for every eigenvalue of each. Thus if $Q$ contains one of these graphs, selecting $L$ vertices from each corresponding class gives an induced uniform blow-up with second positive eigenvalue at least $L/64>D$, a contradiction to interlacing and $E_r(G)\le D^2$.
+
+Hence the non-isolated part of $Q$ is complete multipartite. If it has more than $r$ parts, $Q$ contains $K_{r+1}$, whose uniform $L$-blow-up has $r$ negative eigenvalues equal to $-L$, another contradiction. Lifting the remaining quotient to $G$ proves the assertion. This avoids using a determinant lower bound for a quotient of order $2^R$; the cutoff $L$ is linear in $D$.
+\end{proof}
+
+\begin{lemma}[A large $r$-partite core]\label{lem:core}
+For all sufficiently large $n$ the graph remaining in Lemma~\ref{lem:large} has a non-isolated complete $r$-partite component with part sizes $a_1,\ldots,a_r$, and the number $h=rn-\sum_i a_i$ is bounded in terms of $r,D$.
+\end{lemma}
+\begin{proof}
+Let $e\le 2^R(L-1)$ be the number of vertices initially deleted, and let $A_0$ be the adjacency matrix of the remaining graph, padded with zero rows and columns on the deleted vertices. Then
+\[
+ \|A(G)-A_0\|_{\mathrm{op}}\le\|A(G)-A_0\|_F\le\sqrt{2ern}.
+\]
+The last $r-1$ eigenvalues of $A(G)$ are at most $-n+D$. For $n$ large enough, Weyl's inequality gives at least $r-1$ strictly negative eigenvalues of $A_0$. A complete $k$-partite graph with positive part sizes has exactly $k-1$ negative eigenvalues (its symmetric quotient is congruent to $J_k-I_k$). Lemma~\ref{lem:large} therefore forces exactly $r$ parts.
+
+By the trace of $A(G)^2$ and Cauchy--Schwarz applied to its spectral deviations,
+\[
+ \left|e(G)-\tfrac12 r(r-1)n^2\right|
+ \le nD\sqrt{r(r-1)}+D^2/2,
+\]
+where $e(G)$ denotes the number of edges. Removing $e$ vertices loses at most $ern$ edges. Consequently the number $m_0$ of edges in the non-isolated component satisfies, for $n\ge1$,
+\begin{equation}\label{eq:edge}
+ m_0\ge\tfrac12 r(r-1)n^2-Kn,
+ \qquad K=D\sqrt{r(r-1)}+D^2/2+r2^R(L-1).
+\end{equation}
+With $a=\sum_i a_i\le rn$, the upper bound $m_0\le(r-1)a^2/(2r)$ follows from $\sum a_i^2\ge a^2/r$. Thus
+\[
+ \frac{r-1}{2r}(rn-a)(rn+a)\le Kn,
+ \qquad h=rn-a\le\frac{2K}{r-1}.
+\]
+\end{proof}
+
+\begin{lemma}[Bounded part-size deviations]\label{lem:sizes}
+Under the preceding assumptions, $a_i=n+O_{r,D}(1)$ for every $i$.
+\end{lemma}
+\begin{proof}
+Using $2m_0=a^2-\sum_i a_i^2$, equation \eqref{eq:edge} gives
+\[
+ \sum_i(a_i-n)^2\le 2Kn-2(r-1)nh+h^2\le2Kn.
+\]
+The last inequality uses $0\le h\le rn\le 2(r-1)n$. If the largest part has size at most $n$, then every deviation is between $-h$ and zero. Otherwise let the largest and second largest sizes be $w=n+k$ and $v$, respectively, where $k>0$. Since the other $r-1$ parts have total $(r-1)n-h-k$, one has $v\ge n-(h+k)/(r-1)$. Interlacing with the induced $K_{v,w}$ gives $-\sqrt{vw}\ge\lambda_{rn}(G)\ge-n-D$, so $vw\le(n+D)^2$. Combining these inequalities yields
+\begin{equation}\label{eq:k}
+ (r-2)k\le h+(r-1)(2D+D^2/n)+\frac{k(k+h)}{n}.
+\end{equation}
+Since $k^2\le 2Kn$ and $h$ is bounded, the right side is bounded independently of $n$. As $r\ge3$, $k$ is bounded. The sum of the deviations is $-h$, so their lower bounds follow as well.
+\end{proof}
+
+\begin{lemma}[Uniform adjacency to the core]\label{lem:uniform}
+After deleting a further bounded number of core vertices, every exceptional vertex is either complete or anticomplete to each remaining part.
+\end{lemma}
+\begin{proof}
+Let $X$ be the $h$ vertices outside the core. Fix $x\in X$ and a part of size $a_i$, and let $u$ be the number of its vertices adjacent to $x$. If $u=0$ or $a_i$, no work is needed. Otherwise let $f$ be the constant unit vector on the core, $g$ the normalized centered indicator of the neighbors of $x$ in the part (zero outside that part), and $e_x$ the coordinate vector of $x$. They are orthonormal. The core adjacency matrix annihilates $g$, and the compression of $A(G)$ to these three vectors is
+\[
+ M=\begin{pmatrix}\ell&0&\beta\\0&0&c\\\beta&c&0\end{pmatrix},\qquad
+ \ell=2m_0/a,\quad \beta^2\le a\le rn,\quad c^2=\frac{u(a_i-u)}{a_i}.
+\]
+By Lemmas~\ref{lem:core}--\ref{lem:sizes}, $\ell=(r-1)n+O(1)$, and for sufficiently large $n$, $\ell-D\ge (r-1)n/2$. The second eigenvalue of $M$ is at most $\lambda_2(G)\le D$. Thus $M-DI$ has at most one positive eigenvalue. Taking the Schur complement of its positive entry $\ell-D$ and using Sylvester's law of inertia shows that
+\[
+ \begin{pmatrix}-D&c\\ c&-D-\beta^2/(\ell-D)\end{pmatrix}
+\]
+is negative semidefinite. Its determinant is nonnegative, which gives
+\[
+ \min\{u,a_i-u\}\le2c^2\le 2D\left(D+\frac{2r}{r-1}\right).
+\]
+For every pair $(x,i)$ delete the minority of the vertices in the part with respect to adjacency to $x$ (in a tie either choice suffices). The union of all these deleted sets has bounded size. Previously exceptional vertices now have uniform adjacency to each remaining part, and the newly exceptional vertices, being originally core vertices, have it as well. For sufficiently large $n$ no part is exhausted.
+\end{proof}
+
+Theorem~\ref{thm:structure} follows from the five lemmas. All constants can be chosen in terms of $r,D$ alone. They are crude: the twin-class bound $2^R$ makes this proof unsuitable as a small finite enumeration. The cutoff in Lemma~\ref{lem:large} is, however, much smaller than the one obtained by bounding the smallest eigenvalue of every possible quotient of order $2^R$. The optimization below does not enumerate these quotients.
+
+\section{Templates and limiting spectral deviations}\label{sec:limit}
+A template consists of an integer vector $\alpha\in\Z^r$, a nonnegative integer $h=-\sum_i\alpha_i$, an $r\times h$ binary matrix $C$ and an adjacency matrix $H$ of a simple graph on $h$ vertices. Its graph $G_n$ has a complete $r$-partite core with part sizes $n+\alpha_i$ (positive for all sufficiently large $n$), and $h$ exceptional vertices with internal adjacency $H$. The $j$th exceptional vertex is adjacent to the $i$th part precisely when $C_{ij}=1$. We allow $h=0$, with the usual empty-matrix conventions. Theorem~\ref{thm:structure} implies that, for each fixed $r,D$, a finite set of such templates contains every sufficiently large graph within squared distance $D^2$ of $T_{r,n}$.
+
+Put $B=J_r-I_r$, $u=r^{-1/2}\one$, $P=I_r-uu^\top$, $A_\alpha=\diag(\alpha_1,\ldots,\alpha_r)$, and let $c_j$ be the $j$th column of $C$, with $k_j=\one^\top c_j$. Thus $B^{-1}=-I_r+J_r/(r-1)$. Define the scalar $z$, the symmetric operator $N$ on $u^\perp$ (also represented by its extension by zero on $\R u$), and the $h\times h$ symmetric matrix $S$ by
+\begin{align}
+ z&=-\frac{r-1}{r}h+\sum_{j=1}^h\frac{k_j^2}{r(r-1)},\label{eq:z}\\
+ N&=-P(A_\alpha+CC^\top)P,\label{eq:N}\\
+ S&=H-C^\top B^{-1}C.\label{eq:S}
+\end{align}
+For symmetric $M$ let $\|M\|_*$ be the sum of the absolute eigenvalues and $\|M\|_F^2=\tr(M^2)$.
+
+\begin{theorem}[Limiting spectral formula]\label{thm:formula}
+For each fixed template, as $n\to\infty$ its largest adjacency eigenvalue is $(r-1)n+z+O(n^{-1/2})$, its smallest $r-1$ eigenvalues are $-n+\nu_i+O(n^{-1/2})$ where $\nu_i$ are the eigenvalues of $N|_{u^\perp}$ in the corresponding order, and its remaining quotient eigenvalues are $\spec(S)+O(n^{-1/2})$ as an ordered list. The implied constants may depend on the fixed template. In particular,
+\begin{align}
+ \lim_n d_1(G_n,T_{r,n})&=|z|+\|N\|_*+\|S\|_*=:\Phi_1,\label{eq:phi1}\\
+ \lim_n d_2(G_n,T_{r,n})&=z^2+\|N\|_F^2+\|S\|_F^2=: \Phi_2.\label{eq:phi2}
+\end{align}
+Moreover, $z+\tr N+\tr S=0$.
+\end{theorem}
+\begin{proof}
+The adjacency operator annihilates the subspace of vectors with sum zero in each core part and zero on all exceptional vertices. On its orthogonal complement it is represented, in normalized part indicators and exceptional coordinate vectors, by the symmetric quotient
+\begin{equation}\label{eq:quotient}
+ Q_n=\begin{pmatrix}D_n B D_n&D_n C\\ C^\top D_n&H\end{pmatrix},\qquad
+ D_n=\diag\big(\sqrt{n+\alpha_i}\big).
+\end{equation}
+Thus the full spectrum is that of $Q_n$ padded with $rn-r-h$ zeros. Set $\varepsilon=n^{-1/2}$ and $M_0=\diag(B,0_h)$. For fixed template, in operator norm,
+\[
+ n^{-1}Q_n=M_0+\varepsilon V+\varepsilon^2 W+O(\varepsilon^3),
+\quad V=\begin{pmatrix}0&C\\C^\top&0\end{pmatrix},\quad
+ W=\diag\left(\tfrac12(A_\alpha B+BA_\alpha),H\right).
+\]
+For completeness we derive the second-order perturbation without assuming simplicity of the eigenvalues. Let $K$ be the skew-symmetric block matrix with upper-right block $-B^{-1}C$, lower-left block $C^\top B^{-1}$ and zero diagonal blocks. Then $[M_0,K]=-V$, with $[X,Y]=XY-YX$. The exponential series gives $e^{-\varepsilon K}Xe^{\varepsilon K}=X+\varepsilon[X,K]+\varepsilon^2[[X,K],K]/2+O(\varepsilon^3)$ for bounded $X$. Conjugating by the orthogonal matrix $\exp(\varepsilon K)$ therefore gives
+\begin{align*}
+ e^{-\varepsilon K}(n^{-1}Q_n)e^{\varepsilon K}
+ &=M_0+\varepsilon^2\big(W+\tfrac12[V,K]\big)+O(\varepsilon^3)\\
+ &=\diag(B+\varepsilon^2 T,\varepsilon^2 S)+O(\varepsilon^3),
+\end{align*}
+where
+\[
+ T=\tfrac12(A_\alpha B+BA_\alpha)+\tfrac12(CC^\top B^{-1}+B^{-1}CC^\top).
+\]
+Multiplying by $n$, the error is $O(n^{-1/2})=o(1)$, so Weyl's inequality reduces the question to $nB+T$ and $S$. In $\R u\oplus u^\perp$, the eigenvalues of $nB$ are $(r-1)n$ and $-n$, separated by $rn$. Conjugating $nB+T$ by another orthogonal matrix of the form $\exp(K'/n)$ removes its bounded off-diagonal block up to $O(1/n)$: take $K'$ skew-symmetric with upper-right block $-u^\top TP/r$ in the decomposition (using the natural identification of $u^\perp$). Equivalently $[B,K']$ cancels the off-diagonal part of $T$. The corrections are therefore $u^\top T u$ and $PTP|_{u^\perp}$. Since $Bu=(r-1)u$, $BP=-P$, direct substitution gives precisely \eqref{eq:z} and \eqref{eq:N}. The middle eigenvalues remain bounded, while the other clusters diverge with the indicated signs. Inserting the common zero padding in the middle cluster does not change its contribution to either distance; the target there is identically zero. Since the number of quotient eigenvalues is fixed, the error in either distance is also $O(n^{-1/2})$: each bounded deviation changes by that amount and the functions $|x|$ and $x^2$ are Lipschitz on a fixed bounded interval. This proves \eqref{eq:phi1}--\eqref{eq:phi2}. Finally, both original graphs have trace zero, so the sum of all ordered deviations is zero for every $n$; passage to the limit in this fixed-length quotient gives $z+\tr N+\tr S=0$.
+\end{proof}
+
+\begin{corollary}[Finite-template principle]\label{cor:finite}
+For a fixed $r,D$, the distances to $T_{r,n}$ of the finite family from Theorem~\ref{thm:structure} have algebraic limits. For $p=1,2$, the ordering of these distances, and hence the set of minimizing templates after exclusion of the target, is eventually constant.
+\end{corollary}
+\begin{proof}
+The limits in Theorem~\ref{thm:formula} are algebraic: $z,N,S$ have rational entries when $N$ is extended by zero on $\R u$, and the eigenvalues solve rational characteristic equations. To see the eventual comparison property, extend $n$ to a real variable $t$ greater than all $-\alpha_i$. The quotient \eqref{eq:quotient} has semialgebraic entries over $\mathbb Q$. The ordered eigenvalue tuple is semialgebraic (equate the coefficients of its monic product polynomial to those of the characteristic polynomial and require decreasing order). For sufficiently large $t$, its one large positive and $r-1$ large negative eigenvalues occupy the same slots as the corresponding target list of length $r+h$, consisting of $(r-1)t$, $h$ zeros and $r-1$ copies of $-t$. Any additional common zero padding at integer $t$ does not affect this distance. Hence each pairwise comparison is a semialgebraic subset of the real line, a finite union of intervals and points \cite{bcr}. It is constant in truth value for all sufficiently large $t$.
+
+To deal with isomorphism, view each template as a blow-up of its fixed $r+h$-vertex base, with positive affine multiplicities $t+\alpha_i$ or $1$ at integer $t$. Merge vertices of the base having identical rows in its adjacency matrix. The reduced graph is independent of $t$, with affine class sizes, because each base vertex is represented by a nonempty class. Isomorphism between two resulting graphs is equivalent to an isomorphism of their reduced graphs preserving class sizes. Each fixed isomorphism imposes affine equalities in $t$, so its validity is eventually constant. Thus duplicate templates and templates eventually isomorphic to $T_{r,t}$ may be removed consistently. Finiteness now proves the assertion. This argument is an existence statement, not a practical enumeration of the entire family.
+\end{proof}
+
+\section{Exact minimization of the limiting formula}\label{sec:opt}
+We now minimize \eqref{eq:phi1} and \eqref{eq:phi2} over \emph{all} fixed templates. This does not require the numerical value of the stability constant. Let
+\[
+ s=\frac{r-2}{r-1},\qquad b=\frac{r-1}{r},\qquad 0<s<b<1.
+\]
+For $H_{r,n}$ we may take $h=1$, $c_1=e_i$, $\alpha=-e_i$, $H=0$. Then $z=-s$, $N=0$, $S=(s)$, so $\Phi_1=2s$ and $\Phi_2=2s^2$.
+
+\begin{lemma}[Absorbing ordinary vertices]\label{lem:absorb}
+If $\Phi_2<2$, any exceptional vertex with $k_j=r-1$ can be absorbed into its missing core part without changing the represented graph. All such vertices can be absorbed simultaneously.
+\end{lemma}
+\begin{proof}
+Such a column is $c_j=Be_i$ for the unique missing part $i$. Then $c_j^\top B^{-1}c_l=(c_l)_i$ is integral for every $l$ and $S_{jj}=0$. If $l\ne j$ and $S_{jl}\ne0$, then $|S_{jl}|\ge1$, so $\|S\|_F^2\ge2$, a contradiction. Consequently $H_{jl}=(c_l)_i$ for every $l\ne j$. This is exactly the condition that $j$ has the same neighbors as vertices in part $i$, including among the exceptional vertices. Moving all such vertices into their corresponding parts preserves the graph and yields a new fixed template with the same limiting distances. In the new representation none of the exceptional vertices has $k_j=r-1$.
+\end{proof}
+
+\begin{lemma}[Two elementary norm estimates]\label{lem:norm}
+For any $\alpha\in\Z^r$ and $P=I-J_r/r$,
+\begin{equation}\label{eq:diag}
+ \|P A_\alpha P\|_F^2=\left(1-\frac2r\right)\sum_i\alpha_i^2+
+ \frac{(\sum_i\alpha_i)^2}{r^2}.
+\end{equation}
+If $\sum_i\alpha_i=-1$ and $c\in\{0,1\}^r$ with $2\le k=\one^\top c\le r-2$, then
+\begin{equation}\label{eq:middle}
+ \|P(A_\alpha+cc^\top)P\|_F^2\ge b^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding $\tr(A_\alpha P A_\alpha P)$ gives \eqref{eq:diag}. For the second claim, set $v=Pc$, $w_i=v_i^2$, $w_{\max}=\max_i w_i$ and $w_{\min}=\min_i w_i$. Write $m=\sum_{\alpha_i>0}\alpha_i$; the sum of the magnitudes of negative entries is $m+1$. Since the $\alpha_i$ are integers,
+\[
+ \sum_i\alpha_i^2\ge2m+1,\qquad
+ \sum_i\alpha_i w_i\ge-w_{\max}-m(w_{\max}-w_{\min}).
+\]
+Also $w_{\max}-w_{\min}=|r-2k|/r\le(r-2)/r$. It follows that
+\begin{align*}
+ \|P A_\alpha P+vv^\top\|_F^2
+ &=\left(1-\frac2r\right)\sum_i\alpha_i^2+\frac1{r^2}
+   +2\sum_i\alpha_i w_i+\|v\|^4\\
+ &\ge b^2-2w_{\max}+\|v\|^4.
+\end{align*}
+Here $\|v\|^2=k(r-k)/r$ and $w_{\max}=\max(k,r-k)^2/r^2$. Thus $\|v\|^4/w_{\max}=\min(k,r-k)^2\ge4$, establishing \eqref{eq:middle}.
+\end{proof}
+
+
+\begin{lemma}[Exact real relaxation]\label{lem:relax}
+Let $r\ge3$, let $q\in\{0,1\}^r$ have $j$ ones, and put $v=Pq$, $w_i=v_i^2$, $\bar w=r^{-1}\sum_i w_i$, and $a=(r-2)/r$. On the real affine hyperplane $\sum_i\beta_i=-1$ the unique minimum of $\|P(\diag(\beta)+qq^\top)P\|_F^2$ is
+\begin{equation}\label{eq:realmin}
+ \frac{r-1}{r^2}-2\bar w+\|v\|^4-\frac{1}{a}\sum_i(w_i-\bar w)^2.
+\end{equation}
+In particular, when $j=r-2$ and $r\ge4$, the minimum equals
+\begin{equation}\label{eq:realend}
+ 2-\frac3r-\frac9{r^2}>s^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\beta=-\one/r+t$ with $\sum_i t_i=0$. The squared norm is
+\[
+ a\sum_i\beta_i^2+\frac1{r^2}+2\sum_i\beta_i w_i+\|v\|^4.
+\]
+On substituting $\beta$, its $t$-dependent part is
+\[
+ a\left\|t+\frac{w-\bar w\one}{a}\right\|^2
+ -\frac1a\|w-\bar w\one\|^2.
+\]
+The square vanishes at an admissible $t$, proving \eqref{eq:realmin}. The two possible values of $w_i$ are $(r-j)^2/r^2$ (multiplicity $j$) and $j^2/r^2$ (multiplicity $r-j$). Substitution of $j=r-2$ gives \eqref{eq:realend}. For $r=4$ this is $11/16>4/9$; for $r\ge5$ it is at least $26/25>1>s^2$. This real relaxation is an alternative to the integer estimate in Lemma~\ref{lem:norm} at the endpoint $j=r-2$.
+\end{proof}
+
+\begin{lemma}[Trace-zero distance inequality]\label{lem:tracezero}
+For any finite real sequence $d$ with zero sum, $(\sum_i|d_i|)^2\ge2\sum_i d_i^2$. In particular,
+\begin{equation}\label{eq:l1l2}
+ d_1(G,F)^2\ge2d_2(G,F),\qquad \Phi_1^2\ge2\Phi_2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The positive entries sum to some $a_+\ge0$, and the absolute values of the negative entries sum to the same number. The sum of squares on either side is at most $a_+^2$, whereas the sum of absolute values is $2a_+$. Ordered spectral deviations have zero sum because adjacency matrices have trace zero. The limiting deviation list has zero sum by Theorem~\ref{thm:formula}.
+\end{proof}
+
+\begin{theorem}[The first two limiting squared distances]\label{thm:opt}
+Let $s=(r-2)/(r-1)$ and $B_r=2(r-2)/r$. Every fixed template not eventually isomorphic to $T_{r,n}$ satisfies $\Phi_2\ge 2s^2$ and $\Phi_1\ge2s$, with equality in either exactly for templates representing $H_{r,n}$. Among templates eventually isomorphic to neither $T_{r,n}$ nor $H_{r,n}$, the minimum of $\Phi_2$ is $B_r$, attained exactly by templates representing $I_{r,n}$.
+\end{theorem}
+\begin{proof}
+The candidate $I_{r,n}$ has $h=0$ and $\alpha=(-1,1,0,\ldots,0)$, so (by \eqref{eq:diag}) its squared limit is $B_r$. Notice $2s^2<B_r<2$. It suffices to classify all templates with $\Phi_2\le B_r$. Absorb ordinary vertices by Lemma~\ref{lem:absorb}. Call a remaining column zero, partial or full according as its weight $k_j$ is $0$, in $[1,r-2]$, or $r$. By \eqref{eq:S},
+\begin{equation}\label{eq:Sdiag}
+ S_{jj}=k_j-\frac{k_j^2}{r-1}=\begin{cases}0&k_j=0,\\ \ge s&1\le k_j\le r-2,\\ -r/(r-1)&k_j=r.\end{cases}
+\end{equation}
+Each column contributes $(k_j^2-(r-1)^2)/(r(r-1))$ to $z$. A zero column contributes $-b$, and a partial column contributes at most $-a_r$, where $a_r=(2r-3)/(r(r-1))>0$. The following comparisons will be useful:
+\begin{align*}
+ b^2+s^2-B_r&=\frac{1}{r^2(r-1)^2}>0,\\
+ 2b^2-B_r&=\frac{2}{r^2}>0,\\
+ 2s^2+4a_r^2-B_r&=\frac{2(7r^2-22r+18)}{r^2(r-1)^2}>0.
+\end{align*}
+The last numerator is positive since $7r^2-22r+18=7(r-3)^2+20(r-3)+15$.
+
+\smallskip\noindent\textbf{Case 1: $h=0$.} Then $z=0$, $S$ is empty and $\sum_i\alpha_i=0$. If $\alpha=0$, the graph is the target. Otherwise $\sum_i\alpha_i^2\ge2$, so \eqref{eq:diag} gives $\Phi_2\ge B_r$. Equality requires $\alpha$ to be a permutation of $(-1,1,0,\ldots,0)$, yielding precisely $I_{r,n}$.
+
+\smallskip\noindent\textbf{Case 2: a full column exists.} If another nonzero column exists, $\|S\|_F^2\ge (r/(r-1))^2+s^2=2+2/(r-1)^2> B_r$. Otherwise $PCC^\top P=0$. Since $\sum_i\alpha_i=-h$ and $h\ge1$, integrality yields $\sum_i\alpha_i^2\ge h$. Formula \eqref{eq:diag} gives $\|N\|_F^2\ge b^2$, so $\Phi_2\ge(r/(r-1))^2+b^2>B_r$ (use $r/(r-1)>b$ and $2b^2>B_r$).
+
+\smallskip\noindent\textbf{Case 3: no full columns, at least two partial columns.} Here $\|S\|_F^2\ge2s^2$ and $z\le-2a_r$, so $\Phi_2\ge2s^2+4a_r^2>B_r$.
+
+\smallskip\noindent\textbf{Case 4: at least one zero column, no full columns.} With a partial column, $|z|\ge b$ and $\|S\|_F^2\ge s^2$, giving $\Phi_2\ge b^2+s^2>B_r$. If all columns vanish, $z=-bh$ and $N=-PA_\alpha P$, with $\|N\|_F^2\ge b^2$ by integrality as before. Hence $\Phi_2\ge2b^2>B_r$.
+
+\smallskip\noindent\textbf{Case 5: one partial column and no other columns.} Now $h=1$ and $\sum_i\alpha_i=-1$. If $k_1\ge2$, Lemma~\ref{lem:norm} gives $\|N\|_F^2\ge b^2$, so $\Phi_2\ge b^2+s^2>B_r$. If $c_1=e_i$, then $z=-s$, $S=(s)$, and $\Phi_2=2s^2+\|P\diag(\alpha+e_i)P\|_F^2$. The integer vector $\alpha+e_i$ has sum zero. If it is nonzero, \eqref{eq:diag} bounds the last term below by $B_r$, a contradiction. Thus $\alpha=-e_i$, and the graph is $H_{r,n}$.
+
+This exhausts every template at or below $B_r$. The $p=1$ optimum and uniqueness follow from Lemma~\ref{lem:tracezero}, since $H_{r,n}$ attains $2s$ and all other nontrivial templates have strictly greater squared limit.
+\end{proof}
+
+\begin{theorem}[Even lattice and sharp separation]\label{thm:lattice}
+For every fixed template, with $D=r(r-1)$, one has
+\begin{equation}\label{eq:lattice} D^2\Phi_2\in2\mathbb Z_{\ge0}.\end{equation}
+For templates eventually isomorphic to neither $T_{r,n}$ nor $H_{r,n}$, the exact sharp separation is
+\begin{equation}\label{eq:separation}
+ \Phi_2\ge 2s^2+\Delta_r,\qquad
+ \Phi_1\ge\sqrt{4s^2+2\Delta_r}>2s,\qquad
+ \Delta_r=\frac{2(r-2)}{r(r-1)^2}.
+\end{equation}
+The squared bound is attained precisely by $I_{r,n}$; no sharpness is asserted for the Manhattan bound.
+\end{theorem}
+\begin{proof}
+Put $V=A_\alpha+CC^\top$, $M=DVP$, and $U=DS$. Since $DP=(r-1)(rI-J_r)$, $M$ is integral, as are $Dz$ and $U$. Using $P^2=P$ and cyclicity of trace,
+\[
+ D^2\Phi_2=(Dz)^2+\tr(M^2)+\tr(U^2),\qquad \tr M=-D\tr N.
+\]
+For any integer matrix $A$, $\tr(A^2)\equiv\tr A\pmod2$, because the off-diagonal terms occur in pairs and $a^2\equiv a\pmod2$. Therefore $D^2\Phi_2\equiv D(z+\tr N+\tr S)=0\pmod2$. Nonnegativity is immediate from \eqref{eq:phi2}. The sharper separation follows from Theorem~\ref{thm:opt} and $B_r-2s^2=\Delta_r$; Lemma~\ref{lem:tracezero} gives the Manhattan bound.
+\end{proof}
+\begin{remark}
+Unlike the earlier lattice estimate $2/[r^2(r-1)^2]$, the new gap is sharp: it is larger by the factor $r(r-2)$. This does not alone give a small explicit finite-$n$ threshold.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The candidate $H_{r,n}$ is nonisomorphic to $T_{r,n}$ for $n\ge2$, since its exceptional vertex has degree $n-1$ rather than $(r-1)n$. Its two distances converge to $2s$ and $2s^2$, respectively. Every minimizer of either distance, for all sufficiently large $n$, satisfies $d_2(G,T_{r,n})\le 9$: for $p=1$ use $\sqrt{d_2}\le d_1\le d_1(H_{r,n},T_{r,n})<3$, and for $p=2$ use the candidate directly. Apply Theorem~\ref{thm:structure} with $D=3$. This puts every such minimizer in one fixed finite family of templates. Exclude templates eventually isomorphic to the target; by the isomorphism argument in Corollary~\ref{cor:finite}, they cannot occur as nonisomorphic minimizers for arbitrarily large $n$. By Theorem~\ref{thm:lattice}, the limiting distances of every remaining template not eventually isomorphic to $H_{r,n}$ exceed the corresponding optimum by at least $\Delta_r$ for $p=2$, or $\sqrt{4s^2+2\Delta_r}-2s$ for $p=1$. Finiteness and convergence allow every template, including the candidate, to be within one third of the relevant gap of its limiting value beyond a common finite threshold. Every competitor then has strictly larger distance than $H_{r,n}$. This establishes eventual uniqueness and the claimed limits. No enumeration of the finite family is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+For fixed $r$, $I_{r,n}$ is eventually distinct from the target and $H_{r,n}$. Its squared distance converges to $B_r<2$. Every minimizer after excluding the two earlier classes thus has squared distance at most $3$ for all sufficiently large $n$. Apply Theorem~\ref{thm:structure} with $D=3$, and use Corollary~\ref{cor:finite} to discard templates eventually isomorphic to either excluded class. Among the resulting finite family, Theorem~\ref{thm:opt} gives strictly larger limits than $B_r$ for every template not representing $I_{r,n}$. Convergence, together with finiteness, yields strict comparison of actual distances for all sufficiently large $n$. This proves eventual uniqueness and the limit.
+\end{proof}
+
+\section{Consequences for fixed numbers of parts}\label{sec:consequences}
+\begin{corollary}[The four-part case]
+For all sufficiently large $n$ the unique nearest nonisomorphic graph to $K_{n,n,n,n}$ in both distances is $\overline{K_{n-1}}\vee(K_1\cup K_{n,n,n})$. The two limiting cospectralities are $4/3$ and $8/9$.
+\end{corollary}
+For comparison, the limits for a few fixed values of $r$ are as follows. The tripartite case agrees with the upper bounds in \cite{jss2,jss3} and the exact tripartite result proved below; the present proof of the limits is independent of the latter argument.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+$r$ & $\lim_n\cs_1(T_{r,n})$ & $\lim_n\cs_2(T_{r,n})$\\\midrule
+3 & $1$ & $1/2$\\
+4 & $4/3$ & $8/9$\\
+5 & $3/2$ & $9/8$\\
+6 & $8/5$ & $32/25$\\
+$r\ge3$ & $2(r-2)/(r-1)$ & $2(r-2)^2/(r-1)^2$\\\bottomrule
+\end{tabular}
+\end{center}
+The exact spectral distance in Theorem~\ref{thm:main} can also be specified by three roots. The graph $H_{r,n}$ has $-n$ with multiplicity $r-2$, and its remaining nonzero spectrum is that of the symmetric quotient on the first core part, the union of the other $r-1$ parts, and the exceptional vertex:
+\[
+ \begin{pmatrix}0&\sqrt{(n-1)(r-1)n}&\sqrt{n-1}\\
+ \sqrt{(n-1)(r-1)n}&(r-2)n&0\\ \sqrt{n-1}&0&0\end{pmatrix}.
+\]
+The characteristic polynomial is
+\begin{equation}\label{eq:cubic}
+ q_{r,n}(x)=x^3-(r-2)nx^2-(n-1)((r-1)n+1)x+(r-2)n(n-1).
+\end{equation}
+If its roots are $\rho_+\ge\rho_0\ge\rho_-$, then, for sufficiently large $n$,
+\[
+ \cs_p(T_{r,n})=|\rho_+-(r-1)n|^p+|\rho_0|^p+|\rho_-+n|^p.
+\]
+Indeed the three roots correspond to the large positive, bounded, and one of the large negative eigenvalues; the other $r-2$ negative eigenvalues are matched exactly. The determinant of the three-dimensional quotient is nonzero for $r\ge3$, $n\ge2$. For $r=3$ equation \eqref{eq:cubic} specializes to the polynomial in \cite{jss3}.
+
+The restriction $r\ge3$ cannot be removed from Theorem~\ref{thm:structure}. For $r=2$, take $G_n=K_{n-k,n+k}$ with $k=\lfloor\sqrt n\rfloor$. Its Euclidean distance to $K_{n,n}$ is $\sqrt2(n-\sqrt{n^2-k^2})\to1/\sqrt2$, while no deletion of a uniformly bounded number of vertices can produce part sizes $n+O(1)$ (the bipartition is unique up to swapping when both sides remain nonempty). Also, using $k=1$ shows $\cs_1(K_{n,n})\to0$ and $\cs_2(K_{n,n})\to0$. This provides a precise distinction between the two regimes without requiring a uniform-in-$r$ stability estimate.
+
+\section{A growing-part obstruction and the comparison boundary}\label{sec:growing}
+Write $E_{r,n}$ for the graph obtained by deleting one edge of $T_{r,n}$, and $R=(r-1)n$. All such edge deletions are isomorphic. This section compares $E_{r,n}$ with $H_{r,n}$, not with every competing graph. A reader of the preceding version identified examples in which the deletion wins for $p=2$.
+
+\begin{lemma}[Edge-deletion spectrum]\label{lem:edge}
+For $r\ge3,n\ge2$, the spectrum of $E_{r,n}$ consists of $-n$ with multiplicity $r-3$, zero with multiplicity $rn-r-2$, and the roots of
+\begin{align*}
+ A_n(x)&=x^2+(n-1)x-(n-1),\\
+ B_{r,n}(x)&=x^3+[1-(r-2)n]x^2\\
+ &\quad+[1-(r-1)n^2-(r-2)n]x-(r-1)n(n-1).
+\end{align*}
+Moreover $d_1(E_{r,n},T_{r,n})=2>d_1(H_{r,n},T_{r,n})$.
+\end{lemma}
+\begin{proof}
+Use the two endpoints as singleton cells, the remaining $n-1$ vertices of each affected part as two further cells, and the union of the other $r-2$ parts as the final cell. Vectors summing to zero within the original independent groups, and contrasts between the unaffected parts, account for the displayed zero and $-n$ multiplicities. On the five-dimensional space constant on these cells, interchange the two affected parts. In antisymmetric coordinates (endpoint, remainder) and symmetric coordinates (endpoint, remainder, other parts), the two quotient blocks are
+\[
+ \begin{pmatrix}0&-(n-1)\\-1&-(n-1)\end{pmatrix},\qquad
+ \begin{pmatrix}0&n-1&(r-2)n\\1&n-1&(r-2)n\\2&2(n-1)&(r-3)n\end{pmatrix}.
+\]
+Their determinants $\det(xI-Q)$ give the two polynomials. The first has one root in $(-n,0)$ and one in $(0,1)$, since $A_n(-n)=1$, $A_n(0)<0$, $A_n(1)=1$. The second has roots in $(-\infty,-n)$, $(-1,0)$, and $(1,R)$: use $B_{r,n}(-n)=n(r-2)>0$, $B_{r,n}(-1)=R-1>0$, $B_{r,n}(0)<0$, $B_{r,n}(1)<0$, $B_{r,n}(R)=2R>0$. Hence the positive deviations from the target are exactly the positive root of $A_n$ and the negative root of $A_n$ shifted by $n$. Their sum is $1$ by Vieta's identity, so the zero-trace inequality's underlying identity gives $d_1=2$.
+
+For $H_{r,n}$, the polynomial \eqref{eq:cubic} satisfies $q(-n)=-n(r-1)<0$, $q(0)>0$, $q(1)=-n^2-nr+2n+2<0$, $q(R-1)=-(n-1)(nr-2)<0$, and $q(R)=n(nr^2-2nr+1)>0$. The three roots therefore lie in $(-n,0)$, $(0,1)$ and $(R-1,R)$ (the intervals are disjoint). Only the top deviation is negative. Thus $d_1(H_{r,n},T_{r,n})=2(R-\rho_+)<2$.
+\end{proof}
+
+\begin{proposition}[Exact counterexample]
+For $(r,n)=(6,3)$,
+\[
+ d_2(E_{6,3},T_{6,3})<1.0746<1.1721<d_2(H_{6,3},T_{6,3}).
+\]
+\end{proposition}
+\begin{proof}
+The nontrivial polynomials are $x^2+2x-2$, $x^3-11x^2-56x-30$, and $x^3-12x^2-32x+24$, respectively. The following intervals, with each endpoint divided by $10^8$, enclose their roots (listed in decreasing order within each polynomial).
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Polynomial & lower endpoint & upper endpoint\\\midrule
+$A_3$ & 73205080 & 73205081\\
+& -273205081 & -273205080\\
+$B_{6,3}$ & 1489489821 & 1489489822\\
+& -61386538 & -61386537\\
+& -328103284 & -328103283\\
+$q_{6,3}$ & 1414266586 & 1414266587\\
+& 61530481 & 61530482\\
+& -275797069 & -275797068\\\bottomrule
+\end{tabular}
+\end{center}
+Exact evaluation at the two endpoints of each interval gives opposite signs. The disjoint intervals exhaust the roots by degree. Match the two large negative roots of $A_3B_{6,3}$ to $-3$, its largest root to $15$, and the other two to zero. Match the roots of $q_{6,3}$ to $(15,0,-3)$. The remaining eigenvalues are matched exactly. Squaring the rational endpoint bounds for each deviation gives the claimed inequalities. The same method gives the following enclosing intervals; endpoints are rounded outwards to the displayed precision.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$r$&$n$&$d_2(E_{r,n},T_{r,n})$&$d_2(H_{r,n},T_{r,n})$\\\midrule
+5&3&$[1.073578,1.073580]$&$[1.065280,1.065282]$\\
+6&3&$[1.074551,1.074553]$&$[1.172200,1.172201]$\\
+7&4&$[1.230705,1.230706]$&$[1.255312,1.255313]$\\
+9&5&$[1.348160,1.348162]$&$[1.377174,1.377176]$\\
+18&10&$[1.637629,1.637631]$&$[1.642396,1.642397]$\\
+77&40&$[1.902445,1.902446]$&$[1.902571,1.902572]$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\begin{theorem}[Two-parameter comparison]\label{thm:boundary}
+Let $a=r/n$ stay in a compact subinterval of $(0,\infty)$ as $n\to\infty$. Uniformly on each such interval,
+\begin{align*}
+ d_2(E_{r,n},T_{r,n})&=2-\frac4n+\frac4{n^2}+O(n^{-3}),\\
+ d_2(H_{r,n},T_{r,n})&=2-\frac{2+4/a}{n}+\frac{4+8/a-2/a^2}{n^2}+O(n^{-3}).
+\end{align*}
+In particular, for each fixed integer $j$, when $r=2n+j$ the deletion is strictly closer for all sufficiently large $n$ if $j\ge-3$, while $H_{r,n}$ is strictly closer if $j\le-4$.
+\end{theorem}
+\begin{proof}
+Write $e=1/n$, so $r=a/e$ and $R=a/e^2-1/e$. For each polynomial $p$ and center $c_0$ in the table, substitute $x=c_0+e y$, $n=1/e$, $r=a/e$. Multiply by $e^{6-m}$, where $m$ is listed in the table. The result is a polynomial in $e,y$ (with coefficients rational in $a$) whose value at $e=0$ is the indicated $f_0(y)$. Each has a simple zero $u$ and nonzero derivative for $a>0$. The analytic implicit function theorem gives $y=u+v e+O(e^2)$, uniformly for $a$ in compact positive intervals: the derivative is bounded away from zero there, and the local analytic branches agree by uniqueness. The coefficients $u,v$ in the table are obtained by setting the coefficients of $e^0,e^1$ to zero after substituting $y=u+v e$. This gives every root to error $O(e^3)$, with the branches distinct for small $e>0$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+$p$ & $c_0$ & $m$ & $f_0(y)$ & $u$ & $v$\\\midrule
+$A$ & $1$ & 6 & $y+1$ & $-1$ & $1$\\
+$A$ & $-n$ & 6 & $1-y$ & $1$ & $-1$\\
+$B$ & $-1$ & 4 & $-a(y-1)$ & $1$ & $1$\\
+$B$ & $-n$ & 4 & $a(y+1)$ & $-1$ & $(2-a)/a$\\
+$B$ & $R$ & 3 & $a^2y$ & $0$ & $-2/a$\\
+$q$ & $1$ & 4 & $-ay-a-1$ & $-1-1/a$ & $1+2/a-1/a^2$\\
+$q$ & $-n$ & 4 & $a(y-1)$ & $1$ & $-1-1/a$\\
+$q$ & $R-1$ & 3 & $a(ay-1)$ & $1/a$ & $(1-a)/a^2$\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, direct substitution checks all eight pairs of coefficients in the supplied symbolic script. The five deviations for $E_{r,n}$ consist of the roots near $1,-1$, the two shifts of roots near $-n$, and the shift near $R$; for $H_{r,n}$ there are three deviations near $1,0,-1$. Squaring and summing the corresponding series gives the displayed expansions. All other spectral deviations vanish identically. Subtracting them yields
+\[
+ d_2(H_{r,n},T_{r,n})-d_2(E_{r,n},T_{r,n})
+ =\frac{2-4/a}{n}+\frac{8/a-2/a^2}{n^2}+O(n^{-3}).
+\]
+If $r=2n+j$, then $a=2+j/n$. Taylor expansion at $a=2$ gives
+\[
+ d_2(H_{r,n},T_{r,n})-d_2(E_{r,n},T_{r,n})
+ =\frac{j+7/2}{n^2}+O_j(n^{-3}).
+\]
+Since $j$ is integral, the leading coefficient never vanishes and has the claimed sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+For each sufficiently large $r$, take $n=\lfloor(r+3)/2\rfloor$. Then $r-2n$ is $-3$ or $-2$. Theorem~\ref{thm:boundary} shows that the deletion is strictly closer at this $n$, so $n_*^{(2)}(r)\ge n+1$. Division by $r$ and passage to the lower limit give the result. This is a lower bound on the true global threshold, not a claim that the deletion itself is the nearest graph in that regime.
+\end{proof}
+
+\section{Structural stability with a growing number of parts}\label{sec:jointstructure}
+We now let both parameters grow, with no restriction on their ratio. Throughout this section, a constant denoted by $O_D(1)$ depends only on the absolute distance bound $D$. The statement in Theorem~\ref{thm:jointstructure} is uniform for $r,n$ separately sufficiently large.
+
+\begin{proof}[Proof of Theorem~\ref{thm:jointstructure}]
+Put $N=rn$, $R=(r-1)n$, and write $\delta_i=\lambda_i(G)-\lambda_i(T_{r,n})$. Let $f=N^{-1/2}\one$ and let $u$ be a unit eigenvector for $\lambda_1(G)$. For $r,n$ sufficiently large the top eigenvalue is simple, since $\lambda_2(G)\le D$ while $\lambda_1(G)\ge R-D$. The average degree $\bar d=f^\top A(G)f$ satisfies, by comparing traces of the squares,
+\[
+ \lambda_1-\bar d=-\frac{r-2}{r}\delta_1+\frac2r\sum_{i=N-r+2}^{N}\delta_i-\frac{d_2(G,T_{r,n})}{rn}\le D.
+\]
+Indeed the coefficient vector of the linear expression has Euclidean norm one. The Rayleigh quotient inequality gives
+\[
+ (\lambda_1-\lambda_2)(1-|u^\top f|^2)\le D,
+ \qquad \lambda_1(1-|u^\top f|^2)\le 2D.
+\]
+The latter bound holds once $R>3D$.
+
+Suppose the complement contains $q$ vertex-disjoint induced paths on three vertices. For each path choose a vector supported on it with entries $(1,-2,1)/\sqrt6$ in path order. These vectors $v_j$ are orthonormal and perpendicular to $f$. Their Rayleigh quotients for $A(G)$ equal $1/3$, because on their support $G$ has just the edge between the two endpoints. For the orthogonal projection $P_0$ onto their span, the largest-eigenvalue contribution to $\tr(P_0 A(G))$ is at most $2D$. The contribution from the remaining positive eigenvalues is at most $D\sqrt q$: their squared sum is at most $D^2$, and if $u_i$ are the corresponding orthonormal eigenvectors then $\sum_i\|P_0u_i\|^4\le\sum_i\|P_0u_i\|^2\le q$. Negative contributions can be dropped. Consequently
+\[
+ q/3\le 2D+D\sqrt q,\qquad
+ q\le \left(\frac{3D+\sqrt{9D^2+24D}}2\right)^2.
+\]
+Delete the vertices of a maximal such packing. The residual complement has no induced three-vertex path, so each of its connected components is complete (otherwise use a shortest path between nonadjacent vertices). The residual graph is therefore complete multipartite. Write $e=O_D(1)$ for the number deleted, and $a_1\ge\cdots\ge a_k>0$ for the residual part sizes.
+
+The negative eigenvalue magnitudes $b_i^0$ of this complete multipartite graph satisfy $a_{i+1}\le b_i^0\le a_i$ for $1\le i<k$: its symmetric quotient is $dd^\top-\diag(a)$, where $d_i=\sqrt{a_i}$, and rank-one interlacing with $-\diag(a)$ proves the assertion. Denote the negative eigenvalue magnitudes of $G$ by $b_i$, in decreasing order and padded by zeros. For $n>D$, $b_1,\ldots,b_{r-1}$ are within $D$ of $n$, their squared deviations sum to at most $D^2$, and $\sum_{i\ge r}b_i^2\le D^2$. Principal interlacing gives $b_i\ge b_i^0\ge b_{i+e}$ (the second inequality for $i+e$ in range, with zero padding). In particular $k\ge r-e$. Every part of size greater than $n$ except possibly the largest forces a distinct $b_i\ge n+1$. There are at most $D^2+1$ such parts including the largest. Among the first $r-1-e$ parts, each with $a_i<n$ forces $b_{i+e}\le b_i^0\le n-1$, so there are at most $D^2$ of these. It follows that at least $r-O_D(1)$ parts have size exactly $n$. Moreover, if $k>r$, then $k-r\le D^2$, and each $a_{r+1},\ldots,a_k\le D$: apply the squared tail bound to $b_r,\ldots,b_{k-1}$, using $b_i\ge b_i^0\ge a_{i+1}\ge1$.
+
+If the largest part has size $a_1>n$, take it together with $m$ of the parts of size $n$, where $m\ge r-O_D(1)$. In the symmetric quotient choose a unit vector orthogonal to the vector of square roots of the sizes, constant on the $m$ equal coordinates. Its squared coordinate on the largest part is $mn/(a_1+mn)$. The Rayleigh quotient of the quotient matrix on this vector is
+\[
+ -n-(a_1-n)\frac{mn}{a_1+mn}.
+\]
+Since $\lambda_{\min}(G)\ge -n-D$, it follows that $a_1-n\le D(1+a_1/(mn))=O_D(1)$, using $a_1\le rn$ and $m\ge r/2$ for large $r$. Thus the sum of all positive part deviations is bounded. If $k<r$, then $rn-e=\sum a_i\le (r-1)n+O_D(1)$, impossible for large $n$. Absorb any parts beyond the first $r$ into the exceptional set, which still has size $O_D(1)$. For the remaining $r$ parts write $a_i=n+\alpha_i$. The sum of deviations is minus the number of exceptions, and the sum of positive deviations is bounded, hence $\sum_i|\alpha_i|=O_D(1)$.
+
+It remains to arrange uniform adjacency. Fix an exceptional vertex $x$, let $u_i$ be its number of neighbours in part $i$, and let $g$ be the normalized vector of its centered adjacency indicator within each part (if that vector is zero, there is nothing to do). Let $f_0$ be the constant unit vector on the core, extended by zero, and $e_x$ the exceptional coordinate vector. The compression to these orthonormal vectors is
+\[
+ \begin{pmatrix}\ell&0&\gamma\\0&0&c\\\gamma&c&0\end{pmatrix},\qquad
+ c^2=\sum_i\frac{u_i(a_i-u_i)}{a_i},\quad \gamma^2\le rn.
+\]
+Here $\ell$ is the average core degree, so $\ell-D\ge rn/2$ for large $r,n$, since the core has $rn-O_D(1)$ vertices and its largest part is $n+O_D(1)$. The second eigenvalue of this compression is at most $D$. Taking the Schur complement of the positive top entry after subtracting $DI$ shows $c^2\le D(D+2)$. Consequently $\sum_i\min(u_i,a_i-u_i)\le2D(D+2)$. Remove the minority vertices for every exceptional vertex. Their total number is bounded independently of $r$ and $n$; the newly exceptional vertices already have uniform adjacency to the surviving parts. No part is exhausted for large $n$. This preserves the bound on the sum of absolute deviations.
+
+Finally, for any exceptional vertex $x$ let $w$ be its number of neighbours in the uniform core of size $s_0'$. If $0<w<s_0'$, normalize its adjacency indicator on the core after subtracting its mean there, obtaining a part-constant unit vector $g_0$ with sum zero. Compress to $g_0,e_x$. The first diagonal entry $g_0^\top A g_0$ lies in $[-n-C,-n+C]$, where $C=\max_i|\alpha_i|$: for a vector constant on each part and of total sum zero the quadratic form is minus the sum of the squared part coordinates weighted by $a_i$. The off-diagonal entry has square $w(s_0'-w)/s_0'$. Since this compression plus $(n+D)I$ is positive semidefinite, its determinant gives
+\[
+ \frac{w(s_0'-w)}{s_0'}\le (C+D)(n+D).
+\]
+The same inequality is trivial when $w=0$ or $s_0'$. Thus $\min(w,s_0'-w)=O_D(n)$. Every part has size at least $n-C$, and $x$ is complete or anticomplete to it, so $\min(k_x,r-k_x)=O_D(1)$ for the number $k_x$ of its neighbouring parts. All asserted constants depend only on $D$.
+\end{proof}
+
+\section{Joint limits and the six low-distance families}\label{sec:jointlimit}
+Use the notation of Section~\ref{sec:limit}. Consider any sequence of templates satisfying the bounds of Theorem~\ref{thm:jointstructure} with $r,n\to\infty$. After passing to a subsequence and permuting parts and exceptional vertices, we may assume that the exceptional graph $H$, the number $h$ of exceptional vertices, and the following data are fixed. Call a column sparse if its weight is bounded, and dense if its complement has bounded weight; these alternatives are disjoint for large $r$. Let $l_x=0$ or $1$ respectively, and write its column as $l_x\one+v_x$, with $v_x$ a nonnegative binary vector in the sparse case and a nonpositive vector with entries $0,-1$ in the dense case. Let $V$ collect these columns. All nonzero entries of $V$ and of $\alpha$ lie in a common set of at most $O_D(1)$ parts. We keep these parts first and pad by zero rows as $r$ grows. There are only finitely many possibilities for the finite data, so the subsequence selection is justified without assuming a fixed $r$. In the next formulas $V$ and $\alpha$ may be regarded as supported on a fixed finite set; zero padding has no effect.
+
+\begin{theorem}[Joint limiting formula]\label{thm:jointformula}
+With the preceding notation and $s_0=h-\|l\|^2$ (the number of sparse columns), put
+\[
+ T=\diag(\alpha)+VV^\top,\qquad S=H-ll^\top+V^\top V.
+\]
+Then the limiting squared distance is
+\begin{equation}\label{eq:jointlimit}
+ F_\infty=s_0^2+\|T\|_F^2+\|S\|_F^2\in2\Z_{\ge0}.
+\end{equation}
+The Manhattan limit is $s_0+\|T\|_*+\|S\|_*$. These limits hold without any restriction on the relative growth of $r$ and $n$.
+\end{theorem}
+\begin{proof}
+Write $D_a=\diag(\sqrt{a_i})$, $d=D_a\one$ and $s_a=\|d\|^2=rn-h$. The core block of the symmetric quotient is $dd^\top-\diag(a)$. If the finite support has size $m$, contrasts among the other $r-m$ part coordinates are exact eigenvectors of eigenvalue $-n$ with dimension $r-m-1$. The remaining quotient has fixed dimension $m+1+h$. On its core choose the first unit vector $d/\sqrt{s_a}$ and an orthonormal basis of the perpendicular space obtained by projecting the $m$ supported coordinate vectors and orthonormalizing. Their Gram matrix is $I_m-O(1/r)$, so the latter basis differs from the original coordinate vectors by $o(1)$ in Euclidean norm. In this decomposition the quotient is
+\[
+ \begin{pmatrix}
+ L & f_1^\top & b^\top\\
+ f_1 & -nI_m-D_1 & \sqrt n R_1\\
+ b & \sqrt n R_1^\top & H
+ \end{pmatrix}.
+\]
+The core identity and $\sum\alpha_i=-h$ give
+\[
+ L=s_a-\frac{\sum_i a_i^2}{s_a}=(r-1)n-h+o(1),\quad
+ f_1=O(1),\quad D_1\longrightarrow\diag(\alpha).
+\]
+Indeed the $-nI$ term has no off-diagonal block. The cross block is $D_a C=dl^\top+D_a V$, so $b/\sqrt{rn}\to l$ and $R_1\to V$ in the chosen perpendicular basis. All these statements hold as $r,n\to\infty$ independently.
+
+For clarity, use the following block elimination: if a symmetric matrix is $X=\left(\begin{smallmatrix}L&w^\top\\w&W\end{smallmatrix}\right)$ with scalar $L$ and $L I-W$ invertible, let $a=(LI-W)^{-1}w$ and $K=\left(\begin{smallmatrix}0&-a^\top\\a&0\end{smallmatrix}\right)$. For its block diagonal part $X_0$, $[X_0,K]=-X_1$, where $X_1=X-X_0$. Expanding $e^{-K}Xe^K$ gives block diagonal entries $L+w^\top a$ and $W-(wa^\top+aw^\top)/2$ with remainder bounded in operator norm by $O(\|X_1\|\|K\|^2+\|X\|\|K\|^3)$ as $\|K\|\to0$. This follows from the exponential commutator series and $\|[Y,K]\|\le2\|Y\|\|K\|$. Here $L\sim rn$, $\|W\|=O(n)$, $\|w\|=O(\sqrt{rn})$, $\|K\|=O((rn)^{-1/2})$, and $L(LI-W)^{-1}=I+O(1/r)$. Thus the remainder is $o(1)$ and the corrections converge to $\|l\|^2$ in the top block and $-ll^\top$ in the exceptional block, with all other corrections tending to zero. Weyl's inequality removes the $o(1)$ error.
+
+The two remaining blocks can likewise be separated: divide by $n$, use the unperturbed matrix $\diag(-I_m,0)$ and the off-diagonal perturbation $n^{-1/2}\left(\begin{smallmatrix}0&R_1\\R_1^\top&0\end{smallmatrix}\right)$. The skew matrix with upper-right block $R_1$ and lower-left $-R_1^\top$, multiplied by $n^{-1/2}$, cancels this first-order term. The second-order diagonal correction is $\diag(-R_1R_1^\top,R_1^\top R_1)$, with an $O(n^{-1/2})$ remainder in the original scale, by the same commutator expansion (all finite-dimensional coefficients are bounded). Hence the bounded deviations in the three spectral clusters converge, respectively, to $-s_0$, the eigenvalues of $-T$, and the eigenvalues of $S$. All other entries match exactly, including the common zero padding. This proves the two limit formulas. Trace zero gives $-s_0-\tr T+\tr S=0$; since $T,S$ are symmetric integer matrices, $\tr(A^2)\equiv\tr A\pmod 2$. Equation~\eqref{eq:jointlimit} is therefore a nonnegative even integer.
+\end{proof}
+
+For the next theorem, define $Z_{r,n}$ to be the core with parts $n-1,n,\ldots,n$ and one isolated vertex, and $U_{r,n}$ to be the same core with one universal vertex. Let $E^-_{r,n}=E_{r,n}$ denote deletion of one edge between parts, and let $E^+_{r,n}$ denote addition of one edge within a part.
+\begin{theorem}[Uniform six-family reduction]\label{thm:six}
+There exist integers $r_0,n_0$ such that whenever $r\ge r_0,n\ge n_0$, every graph of order $rn$ with $d_2(G,T_{r,n})\le2$ is isomorphic to the target or one of
+\[
+ H_{r,n},\ I_{r,n},\ Z_{r,n},\ U_{r,n},\ E^-_{r,n},\ E^+_{r,n}.
+\]
+This is an inclusion, not an assertion that every listed family satisfies the bound.
+\end{theorem}
+\begin{proof}
+If the claim fails, take a sequence of counterexamples with $r,n\to\infty$. Theorem~\ref{thm:jointstructure} with $D=\sqrt2$ and the finite support selection above give a subsequence with fixed limiting data. By Theorem~\ref{thm:jointformula}, $F_\infty$ is either zero or two. For a sparse column write $j$ for its support size; its $S$ diagonal equals $j$. For a dense column write $j$ for the size of its missing set; its $S$ diagonal equals $j-1$. All columns contribute nonnegative off-diagonal entries to $VV^\top$, because each has one sign. In particular a dense missing set of size at least two forces a pair of off-diagonal entries of $T$ to be at least one.
+
+If $F_\infty=0$, there are no sparse columns and every dense column misses precisely one part. For such columns, $S_{xy}$ off the diagonal is the actual exceptional adjacency minus the adjacency expected for vertices of their missing parts. Since $S=0$, all can be absorbed into their missing parts. The diagonal of $T$ is then exactly the vector of part deviations, hence the graph is the target.
+
+If $F_\infty=2$, at most one column is sparse. When there is exactly one, $\|T\|_F^2+\|S\|_F^2=1$, so every dense column misses at most one part and the sparse support size $j$ is zero or one. Let $u_0$ count the dense columns missing no part. The trace of $T$ is $j-1-u_0$. If $j=1$, the sole squared unit in the budget is the sparse diagonal of $S$. Thus $T=0$, $u_0=0$, and all off-diagonals of $S$ vanish. Ordinary dense columns can be absorbed: their expected adjacency to the sparse vertex is precisely its adjacency to their missing part, since $S_{xy}=H_{xy}-\mathbf1_{i\in P_x}$ for a sparse $x$ and a dense $y$ missing $i$. The remaining graph is $H_{r,n}$ (the single core deficit is in the part joined to the sparse vertex). If $j=0$ and $u_0>0$, a dense diagonal of $S$ consumes the budget, forcing $T=0$ despite $\tr T=-1-u_0$. So $u_0=0$, $\tr T=-1$, and the budget forces one diagonal $-1$ in $T$ and $S=0$. Absorbing ordinary dense vertices leaves $Z_{r,n}$.
+
+When all columns are dense, $\|T\|_F^2+\|S\|_F^2=2$. A missing set of size at least two would contribute at least two to $\|T\|_F^2$ and at least one to $\|S\|_F^2$, impossible. Thus every column misses either one part (ordinary) or none (universal), and $T$ is diagonal with $\tr T=-u_0$. The $u_0$ universal columns each contribute one squared diagonal in $S$. If $u_0\ge2$, this exhausts the budget and contradicts $\tr T=-u_0$. If $u_0=1$, there must be one entry $-1$ in $T$ and no off-diagonal of $S$; ordinary columns can be absorbed, leaving $U_{r,n}$. If $u_0=0$, then $\tr T=0$ and $S$ has zero diagonal. Either $T$ has a $+1,-1$ pair and $S=0$, yielding $I_{r,n}$ after absorption, or $T=0$ and $S$ has a single symmetric off-diagonal pair $\pm1$. Assign each exceptional vertex to its missing part. The assigned part sizes are exactly $n$, and all edges agree with the balanced graph except the exceptional pair. If assigned to the same part this pair must be an addition, and if assigned to different parts it must be a deletion. This yields $E^+$ or $E^-$. All absorptions and assignments are exact graph operations, not merely statements about limiting spectra. This contradicts the choice of the sequence and proves the uniform assertion.
+\end{proof}
+
+\section{The joint comparison and the exact eventual threshold}\label{sec:jointcompare}
+In this section write $s=1/r$, $t=1/n$, and $R=(r-1)n$. We use analytic expansions in the two independent parameters $s,t$ at $(0,0)$, to cover also ratios tending to zero or infinity. All distances in this section, unless indicated otherwise, are squared distances to $T_{r,n}$.
+
+\begin{lemma}[Uniform analytic comparison]\label{lem:jointcompare}
+For all sufficiently large $r,n$, the candidate $H$ is strictly closer than $I,Z,U$, and $E^-$ is strictly closer than $E^+$. Moreover, with $\mathcal D=d_2(H,T_{r,n})-d_2(E^-,T_{r,n})$,
+\begin{equation}\label{eq:jointfirst}
+ \mathcal D=2t-4s+O((s+t)^2),
+\end{equation}
+and uniformly for $a=r/n$ in a compact interval about $2$,
+\begin{equation}\label{eq:jointsecond}
+ \mathcal D=\frac{2-4/a}{n}+\frac{8/a-2/a^2}{n^2}+O(n^{-3}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The polynomial $q$ for $H$ is \eqref{eq:cubic}; those for $E^-$ are $A,B$ from Lemma~\ref{lem:edge}. The other four candidates have the following nontrivial polynomials. For $I$, writing $y=x+n$, use $y^3-rny^2+y+n(r-2)$. For $Z$, use $x^2-(r-2)nx-(n-1)(r-1)n$. For $U$ and $E^+$, respectively, use
+\begin{align*}
+ p_U(x)&=x^3-(r-2)nx^2-((r-1)n^2+n-1)x-rn(n-1),\\
+ p_+(x)&=\det\begin{pmatrix}x-1&0&-(r-1)n\\0&x&-(r-1)n\\-2&-(n-2)&x-(r-2)n\end{pmatrix}.
+\end{align*}
+These follow from the quotients on unequal parts and the union of equal remaining parts, or on the exceptional singleton(s) and the relevant core parts. More explicitly the quotient for $I$ is $\left(\begin{smallmatrix}0&n+1&(r-2)n\\n-1&0&(r-2)n\\n-1&n+1&(r-3)n\end{smallmatrix}\right)$; for $Z$ the nonzero quotient is $\left(\begin{smallmatrix}0&(r-1)n\\n-1&(r-2)n\end{smallmatrix}\right)$; for $U$ it is $\left(\begin{smallmatrix}0&(r-1)n&1\\n-1&(r-2)n&1\\n-1&(r-1)n&0\end{smallmatrix}\right)$. For $E^+$ use the two endpoints as one cell, the remaining $n-2$ vertices of their part as a second cell, and the other parts as the third; the contrast of endpoints gives an additional exact eigenvalue $-1$. For $I$ the other nonzero eigenvalues are $-n$ of multiplicity $r-3$, and for $Z,U,E^+$ the multiplicity is $r-2$. Remaining eigenvalues are zero. In these descriptions $r,n$ are large enough for all displayed cells to be nonempty.
+
+For each polynomial substitute $x=c+y$, $r=1/s$, $n=1/t$, and multiply by the monomial in $s,t$ necessary to clear the poles, removing common powers of $s,t$. The resulting polynomial in $s,t,y$ is denoted by $f$. The centers $c$, limiting roots $y_0$, and the first derivatives $y_s,y_t$ at $(0,0)$ of the corresponding analytic root branches are listed below. They follow by $y_s=-f_s/f_y$, $y_t=-f_t/f_y$ evaluated at $(0,0,y_0)$. The supplied script independently checks the quotient identities and the entries.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Polynomial & $c$ & $y_0$ & $y_s$ & $y_t$\\\midrule
+$q$ & $1$ & $0$ & $-1$ & $-1$\\
+ & $-n$ & $0$ & $0$ & $1$\\
+ & $R-1$ & $0$ & $1$ & $0$\\
+$A$ & $1$ & $0$ & $0$ & $-1$\\
+ & $-n$ & $0$ & $0$ & $1$\\
+$B$ & $-1$ & $0$ & $0$ & $1$\\
+ & $-n$ & $0$ & $0$ & $-1$\\
+ & $R$ & $0$ & $0$ & $0$\\
+$p_+$ & $1$ & $0$ & $0$ & $-2$\\
+ & $-n$ & $0$ & $0$ & $2$\\
+ & $R$ & $0$ & $0$ & $0$\\
+$I$ & $-n$ & $1$ & $-1$ & $0$\\
+ & $-n$ & $-1$ & $1$ & $0$\\
+ & $R$ & $0$ & $0$ & $0$\\
+$Z$ & $-n$ & $1$ & $-1$ & $0$\\
+ & $R$ & $-1$ & $1$ & $0$\\
+$p_U$ & $-1$ & $0$ & $-1$ & $0$\\
+ & $-n$ & $1$ & $-1$ & $0$\\
+ & $R$ & $0$ & $2$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+All indicated roots are simple at $(s,t)=(0,0)$ in their normalized equations: the specialization is a nonzero scalar multiple of $y-y_0$, except for the two $I$ branches, for which it is $1-y^2$. The analytic implicit function theorem therefore supplies the branches on a common neighbourhood of the origin. For positive sufficiently small $s,t$ these branches exhaust their respective polynomials and have the indicated spectral matching: roots near $R$ and $-n$ match the corresponding large target roots, and bounded small roots match zero. In particular the distances extend as analytic functions of $(s,t)$ to the origin, by summing squares of the appropriate bounded deviations. Write these functions as $d_H,d_I,d_Z,d_U,d_-,d_+$. The additional exact $-1$ in $E^+$ contributes one. The first-order Taylor coefficients above give
+\[
+ d_H=2-4s-2t+O((s+t)^2),\quad
+ d_-=d_+=2-4t+O((s+t)^2),
+\]
+where the last equality denotes agreement to first order, not equality of functions. At the axis $t=0$, the fixed-part formulas from Theorem~\ref{thm:formula} or direct specialization of the normalized polynomials give
+\begin{align*}
+ d_H(s,0)&=2\left(\frac{1-2s}{1-s}\right)^2,& d_I(s,0)&=2(1-2s),\\
+ d_Z(s,0)&=2(1-s)^2,&
+ d_U(s,0)&=(1-s)^2+(1-s)^{-2}+\left(\frac{2s-s^2}{1-s}\right)^2.
+\end{align*}
+For positive small $s$, all three differences $d_I-d_H,d_Z-d_H,d_U-d_H$ on this axis are strictly positive; the first is $2s^2(1-2s)/(1-s)^2$, the second follows from $(1-s)>(1-2s)/(1-s)$, and the third exceeds $d_Z-d_H$. The table gives $\partial_t(d_J-d_H)(0,0)=2$ for $J=I,Z,U$. By continuity these derivatives remain positive on a small rectangle, proving the strict comparisons throughout it. This avoids an error estimate larger than the shrinking fixed-$r$ gap when $t\ll s$.
+
+On the same axis, $d_+(s,0)=d_-(s,0)=2$ and $\partial_t d_+(s,0)=\partial_t d_-(s,0)=-4$ for all sufficiently small $s$; these identities follow from the normalized equations for their roots near $1$ and $-1$. At $s=0$, their coefficients of $t^2$ are respectively $12$ and $4$ (differentiate the same polynomial equations twice, as in the supplied script). Consequently $d_+-d_-=t^2 g(s,t)$ with $g$ analytic and $g(0,0)=8$, so this difference is positive in a small rectangle. Equation~\eqref{eq:jointfirst} follows from the first-order table, and \eqref{eq:jointsecond} is Theorem~\ref{thm:boundary}. The latter's remainder is uniform near $a=2$ by the implicit function argument given there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+The graph $H$ is always an admissible nonisomorphic competitor and has $d_1(H,T_{r,n})<2$ by Lemma~\ref{lem:edge}. The trace-zero inequality (Lemma~\ref{lem:tracezero}) implies $d_2(H,T_{r,n})<2$. Thus any minimizer belongs to the six-family list of Theorem~\ref{thm:six}, excluding the target, once $r,n$ are sufficiently large. Lemma~\ref{lem:jointcompare} eliminates $I,Z,U,E^+$. We determine the sign of $\mathcal D$.
+
+If $r/n=a$ lies outside a fixed small neighbourhood of $2$, then $|2t-4s|\ge c(s+t)$ for some $c>0$; the sign is that of $r-2n$, by \eqref{eq:jointfirst}. This holds uniformly even if the ratio is unbounded or tends to zero. Within a sufficiently small fixed compact neighbourhood of $2$, write $j=r-2n\in\Z$. Equation~\eqref{eq:jointsecond} gives
+\[
+ n^2\mathcal D=\frac{2j+8}{a}-\frac{2}{a^2}+O(n^{-1}).
+\]
+For $j\le-4$ the leading expression is at most $-2/a^2$, uniformly negative. For $j\ge-3$ it is at least $2(a-1)/a^2$, uniformly positive on this neighbourhood. The uniform remainder cannot alter either sign for large $n$. Thus the unique minimizer is $H$ if $r\le2n-4$, and $E^-$ if $r\ge2n-3$, for all sufficiently large $r,n$. These inequalities exhaust the integer possibilities. This proves the claimed two-parameter classification, including uniqueness up to isomorphism.
+
+For sufficiently large fixed $r$, all $n\ge\lfloor(r+3)/2\rfloor+1$ lie in the first region and above the uniform lower bound on $n$. At $n=\lfloor(r+3)/2\rfloor$, which also exceeds that lower bound for large $r$, the second region applies. By the definition of the eventual threshold this proves the asserted exact formula. No explicit numerical lower bound on $r$ is obtained.
+\end{proof}
+
+\section{Discussion and limitations}
+The joint theorem resolves the growing-part squared-distance problem throughout a cofinal rectangle in the $(r,n)$ plane, including ratios tending to zero or infinity. It does not provide numerical values of the rectangle's lower bounds, nor a classification for every pair of small integers $r,n$. The six-family reduction relies on an absolute distance bound and is not a normalized spectral stability result. The joint argument is independent of the tripartite certificates. The fixed-$r$ second-nearest theorem concerns a different limiting regime; it does not determine second place throughout the joint rectangle. The Manhattan nearest-neighbour problem for all $r\ge3,n\ge2$ remains a natural conjecture, consistent with the cocktail-party result \cite{cp}, the reported tripartite results \cite{fang,daksh}, and the fixed-$r$ theorem. Other exponents and weaker stability hypotheses remain open.
+
+\section*{Verification and disclosure}
+Generative AI (ChatGPT, OpenAI) substantially assisted in deriving and checking arguments, drafting and producing Lean and Python code. Review suggestions supplied by the author informed the revisions; they are not represented as journal peer review. In particular, a reader of v0.3 identified the two overlapping public records and the single-edge-deletion counterexamples; the second-order comparison and sharp second-nearest theorem were developed in response. Version 0.5 adds the dimension-independent structure proof, integer joint limit, six-family reduction and global transition. The block-elimination estimates and the comparison when the ratio tends to zero or infinity are explicitly included. The new results have analytical proofs, supplemented by symbolic and exact-rational checks. Independent human review and the novelty search for the new results are not complete. No claim of worldwide priority is made. This draft has not replaced the publicly deposited v0.3.
+\appendix
+\section{Earlier tripartite and rank-gap statements}\label{app:prior}
+The following results and their original proofs are retained for reproducibility. Conjecture 20 and Problem 21 were already addressed by the public works \cite{fang,daksh}; the sharp rank-six constant also appears in \cite{daksh}. The rank-five exact expression is included without a priority claim. The appendices are independent of the main general results.
+\begin{theorem}[Tripartite verification; also claimed in \cite{fang,daksh}]\label{tri:thm:main}
+For every integer $n\geq3$, every $p\in\{1,2\}$ and every graph $G$ on $3n$ vertices with $G\not\cong\Kn$,
+\[
+ d_p(\Kn,G)\geq d_p(\Kn,\Hn),
+\]
+with equality if and only if $G\cong\Hn$.
+\end{theorem}
+\begin{theorem}[Sharp rank-five gaps]\label{tri:thm:five}
+If $\rank A(G)\geq5$, then
+\[
+ E(G)\geq C_5=\frac{3-\sqrt5}{2}+\tau^2,
+ \qquad L(G)\geq\sqrt5-1,
+\]
+where $\tau$ is the unique root of $T^3+T^2-5T+2$ in $(462/1000,463/1000)$. Both bounds are sharp, attained by $K_1\vee P_4$. Numerically $C_5\approx0.5959633122$ and $\sqrt5-1\approx1.2360679775$.
+\end{theorem}
+\begin{theorem}[Sharp rank-six gap; also claimed in \cite{daksh}]\label{tri:thm:sharp}
+If $\rank A(G)\geq6$, then $E(G)\geq C_*$, where
+\begin{equation}\label{tri:eq:C}
+ C_* = \left(\frac{\sqrt5-1}{2}\right)^2+
+ \left(\frac{y_+-\sqrt{y_+^2-4}}{2}\right)^2+
+ \left(\frac{y_-+\sqrt{y_-^2-4}}{2}\right)^2,
+ \qquad y_\pm=\frac{1\pm\sqrt{33}}2.
+\end{equation}
+The constant $C_*\approx0.7904632032$ is best possible.
+\end{theorem}
+
+
+\section{Sharp low-rank spectral gaps}\label{sec:sharp}
+\begin{proof}[Proof of Theorem \ref{tri:thm:five}]
+Theorem \ref{tri:thm:finite} reduces both objectives to nonsingular graphs of order five or six. For $F_5=K_1\vee P_4$, its characteristic polynomial is
+\[
+ (X^2+X-1)(X^3-X^2-5X-2).
+\]
+The three cubic roots lie in $(-1.473,-1.472)$, $(-0.463,-0.462)$ and $(2.935,2.936)$: the polynomial has opposite signs at each pair of rational endpoints. The quadratic roots are $(-1\pm\sqrt5)/2$. Thus the tail eigenvalues are precisely $(\sqrt5-1)/2$ and $-\tau$, with the former larger in absolute value. This proves the displayed values at $F_5$.
+
+The exact enumeration in Section \ref{tri:sec:cert} gives the following separating bounds (terminating decimals denote rationals).
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Graph class & $E$ bound & $L$ bound\\\midrule
+$F_5$ (upper bound) &0.597530&1.238\\
+Other nonsingular graphs of order five (lower bound)&0.763848&1.446\\
+Nonsingular graphs of order six (lower bound)&0.789812&1.892\\\bottomrule
+\end{tabular}
+\end{center}
+There are exactly nine nonsingular isomorphism classes of order five. The certificate identifies exactly one with the polynomial of $F_5$, and the bounds exclude the other eight and all graphs of order six. Consequently the values at $F_5$ are the two sharp gaps.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{tri:thm:sharp}]
+Use Theorem \ref{tri:thm:finite} with $(r,s,k)=(1,2,6)$. Section~\ref{tri:sec:cert} describes the exact enumeration; the script \texttt{verify\_sharp.py} certifies the following lower bounds. All entries are exact terminating decimals.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Order & Graphs & Nonsingular & Lower bound on $E$\\
+\midrule
+6 &156&57&0.789812\\
+7 &1044&354&1.400802\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value $0.789812$ in the table is only a rational interval lower bound for the extremal graph, not the exact gap. For order six, all but one isomorphism class have $E\geq0.824981$. The exceptional graph $F_*$ has vertices $0,\ldots,5$ and edges
+\[
+ \{01,04,12,13,14,15,23,34\}.
+\]
+Its polynomial is $(X^2+X-1)(X^4-X^3-6X^2-X+1)$. The quartic is reciprocal; dividing by $X^2$ and putting $y=X+X^{-1}$ yields $y^2-y-8=0$. Its two roots of smaller magnitude, together with $(\sqrt5-1)/2$, constitute the three tail eigenvalues. Their squares sum to \eqref{tri:eq:C}. The same certificate gives $E(F_*)\leq0.792803<0.824981$. Therefore $F_*$ attains the finite minimum, and Theorem \ref{tri:thm:finite} proves sharpness.
+\end{proof}
+\begin{corollary}[Problem 21 of \cite{jss2}]
+For every graph $G$ of order $3n$, $n\geq3$, if $d_2(\Kn,G)<C_*$ then $\rank A(G)\leq5$. In particular the assertion with threshold $2/3$ is true without assuming connectedness. Here the notation $d_2$ agrees with the squared distance $\sigma_2$ in \cite{jss2}; no square root is taken.
+\end{corollary}
+\begin{proof}The target spectrum is $(2n,0^{3n-3},-n,-n)$. Each tail positive or negative eigenvalue contributes at least its square to the distance, even if there are fewer than two negative eigenvalues. Thus $d_2\geq E$. Apply Theorem \ref{tri:thm:sharp}.\end{proof}
+\section{Exact tripartite result: rank restriction}\label{sec:triprank}
+Throughout Sections~\ref{sec:triprank}--\ref{sec:tripcompare}, put $D_p(G)=d_p(\Kn,G)$, and $T_1=11/9$, $T_2=7/12$.
+\begin{lemma}[Candidate upper bounds]\label{tri:lem:upper}
+For every $n\geq3$, $D_1(\Hn)<T_1$ and $D_2(\Hn)<T_2$. If $n\geq5$, also $D_1(\Hn)<17/15$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:cubic} with $r=3$, the four nonzero eigenvalues of $\Hn$ consist of $-n$ and the three roots of
+\begin{equation}\label{tri:eq:cubic}q_n(X)=X^3-nX^2-(2n^2-n-1)X+n^2-n.\end{equation}
+Let $r_n$ be the largest root, $s_n$ the smaller positive root, and $x=2n-r_n$, $y=s_n$. The remaining root is $-n+x-y$. For completeness the root bounds are derived directly. Evaluating the cubic gives
+\begin{align*}
+q_n(2n)&=3n^2+n>0,\\
+(6n)^3q_n\left(2n-\tfrac12-\tfrac1{3n}\right)
+&=-(3n-2)(18n^3-39n^2-24n-4)<0,\\
+q_n(1/2)&=5/8-3n/4<0,\\
+(2n)^3q_n\left(\tfrac{n-1}{2n}\right)
+&=(n-1)(2n^3+7n^2-2n+1)>0,\\
+q_n(-n)&=-2n<0,\qquad q_n(0)=n(n-1)>0.
+\end{align*}
+For the first cubic factor, writing $n=3+t$ gives $18t^3+123t^2+228t+59>0$ for $t\geq0$. The second is positive because $2n^3-2n>0$. The intermediate value theorem locates one root in each of the three disjoint intervals
+\[
+ (-n,0),\quad ((n-1)/(2n),1/2),\quad
+ (2n-1/2-1/(3n),2n).
+\]
+These are all the roots by degree. The negative root $-n+x-y$ lies above $-n$, and hence $x>y$. This establishes
+\[
+ 0<x<\tfrac12+\tfrac1{3n},\qquad \tfrac12-\tfrac1{2n}<y<\tfrac12,
+ \qquad x>y.
+\]
+Consequently $D_1(\Hn)=2x$ and $D_2(\Hn)=x^2+y^2+(x-y)^2$. For $n\geq5$, the latter is bounded above by the maximum on $[0,17/30]\times[2/5,1/2]$, namely $259/450<7/12$ (evaluate the four corners using convexity). The first bound follows immediately from $x<17/30$. For $n=3,4$ the exact intervals below are obtained by rational root counts as in Section \ref{tri:sec:cert}. The entries are the integer endpoints of brackets for $1000$ times the indicated eigenvalues; the fourth eigenvalue is exactly $-n$.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$n$ & $1000r_n$ & $1000s_n$ & $1000(-n+x-y)$ & $D_1$ upper & $D_2$ upper\\\midrule
+3 & $(5390,5391]$ & $(398,399]$ & $(-2790,-2789]$ &1.221&0.575823\\
+4 & $(7420,7421]$ & $(420,421]$ & $(-3842,-3841]$ &1.161&0.538923\\\bottomrule
+\end{tabular}
+\end{center}
+The last two columns use the original four-root intervals (including a width-$1/1000$ bracket at $-n$), giving conservative upper bounds strictly below $(T_1,T_2)$.
+\end{proof}
+Call a graph \emph{close} if $D_1(G)<T_1$ or $D_2(G)<T_2$; the word will only be used with a fixed $n\geq3$.
+\begin{lemma}[Rank restriction]\label{tri:lem:rank4}
+Every close graph has adjacency rank at most four.
+\end{lemma}
+\begin{proof}
+As above, $D_2(G)\geq E(G)$. Since both spectra have sum zero, the sum of the positive deviations equals the sum of the magnitudes of the negative deviations, both equal to $D_1(G)/2$. The positive deviations dominate $\sum_{i\geq2}a_i$ and the negative deviations dominate $\sum_{j\geq3}b_j$, so $D_1(G)\geq L(G)$. If the rank is at least five, Theorem \ref{tri:thm:five} gives $E\geq C_5>T_2$ and $L\geq\sqrt5-1>T_1$. For example the rational lower bounds $0.595368$ and $1.236$ already suffice, as certified by the rank-five enumeration. This contradicts closeness in either distance.
+\end{proof}
+\begin{lemma}[Individual deviations]\label{tri:lem:dev}
+For a close graph, every deviation $\delta_i=\lambda_i(G)-\lambda_i(\Kn)$ satisfies $|\delta_i|<2/3$.
+\end{lemma}
+\begin{proof}
+For $D_1<T_1$, the zero sum gives $|\delta_i|\leq D_1/2<11/18$. For $D_2<T_2$, the initial bound $|\delta_i|<\sqrt{7/12}<1$ ensures the first eigenvalue is positive and the last two negative. Thus the support of the target spectrum lies in the support of the actual spectrum. By Lemma \ref{tri:lem:rank4}, at most four deviations are nonzero. The zero-sum identity and Cauchy--Schwarz give $\delta_i^2\leq3\sum_{j\ne i}\delta_j^2$, hence $\delta_i^2\leq3D_2/4<7/16<4/9$.
+\end{proof}
+\section{Structure of close tripartite competitors}\label{sec:tripstructure}
+We use blow-ups of a graph $F$: replace its vertices by nonempty independent sets, with a complete bipartite graph between two sets precisely when the corresponding vertices of $F$ are adjacent. Let $P(a,b,c,d)$ be the blow-up of the paw (a triangle with one pendant vertex), with triangle sizes $a,b,c$ and pendant size $d$ joined to $a$. Let $B(a,b,c,d,e)$ be the blow-up of the bull (a triangle with two pendants on distinct triangle vertices), with pendants $d,e$ joined to $a,b$ respectively.
+\begin{lemma}\label{tri:lem:connected}
+A close graph is connected, contains a triangle, and has no $K_4$.
+\end{lemma}
+\begin{proof}
+An induced $K_4$ has $E=1$ and $L=2$, contradicting closeness by Lemma \ref{tri:lem:mono}. To bound the largest eigenvalue in terms of clique number $r$, use Wilf's inequality \cite{Wilf}, which follows from the Motzkin--Straus inequality \cite{MS}: for a nonnegative vector $z$, $z^TAz\leq(1-1/r)(\sum_i z_i)^2$. One direct proof normalizes the sum to one and chooses a maximizing vector with minimal support; if two support vertices are nonadjacent, transferring their combined weight to the vertex of greater weighted neighbor sum cannot decrease the objective. The support is therefore a clique; Cauchy--Schwarz yields the bound. Applied to a nonnegative unit Perron eigenvector this gives $\lambda_1(G)\leq (1-1/r)|V(G)|$. For a triangle-free graph this is at most $3n/2$, in conflict with $\lambda_1>2n-2/3$ from Lemma \ref{tri:lem:dev}.
+
+If there are two components containing edges, their induced $2K_2$ has second eigenvalue one, contradicting $\lambda_2<2/3$ by interlacing. If there is an isolated vertex, apply the same clique bound to the nonisolated component, whose order is at most $3n-1$ and clique number at most three: $\lambda_1\leq2n-2/3$, again a contradiction.
+\end{proof}
+\begin{lemma}[Local classification]\label{tri:lem:class}
+A close graph is isomorphic to a complete tripartite graph, a paw blow-up, or a bull blow-up.
+\end{lemma}
+\begin{proof}
+This restricted classification can be obtained directly, without invoking the full rank-four classification of \cite{CHY}. A triangle gives a nonsingular principal matrix $T=J-I$ of order three, with $T^{-1}=J/2-I$. If the rank is three, write the columns of adjacency to the triangle as binary vectors $v$. The zero Schur complement gives $v^TT^{-1}v=0$ and determines every pairwise adjacency by the corresponding bilinear form. If $k$ is the weight of $v$, then $k^2/2-k=0$, so $k=0$ or $2$. The zero vector gives an isolated vertex, excluded by Lemma \ref{tri:lem:connected}. The remaining vectors are precisely the triangle columns, whose repeated occurrences give a tripartite blow-up.
+
+If the rank is four, the Schur complement of $T$ has rank one, so some diagonal entry is nonzero (a symmetric matrix with zero diagonal and nonzero off-diagonal entry has a nonsingular block of order two). That entry corresponds to a vertex adjacent to one or three triangle vertices. The latter yields a $K_4$, so a paw occurs as an induced subgraph. In the ordering (hub, triangle vertex, triangle vertex, pendant), its matrix and inverse are
+\[
+ M=\begin{pmatrix}0&1&1&1\\1&0&1&0\\1&1&0&0\\1&0&0&0\end{pmatrix},\qquad
+ M^{-1}=\begin{pmatrix}0&0&0&1\\0&0&1&-1\\0&1&0&-1\\1&-1&-1&2\end{pmatrix}.
+\]
+For any two vertices with adjacency vectors $v,w$ to the paw, their adjacency equals $v^TM^{-1}w$, since the Schur complement is zero. In particular $v^TM^{-1}v=0$. Among the sixteen binary vectors, the admissible nonzero ones are the four columns of $M$ and
+\[
+ (0,0,1,0),\ (0,1,0,0),\ (0,0,1,1),\ (0,1,0,1).
+\]
+The last two each create a five-vertex induced graph with polynomial $X^5-6X^3-2X^2+4X$. The simultaneous presence of the first two creates a six-vertex induced graph with polynomial $X^6-7X^4-2X^3+8X^2$. Each has at least two eigenvalues above $2/3$, as checked by the exact root counts in Section~\ref{tri:sec:cert}. They are excluded by interlacing and Lemma \ref{tri:lem:dev}. The zero vector is excluded by connectedness. Repeated copies of a vector are nonadjacent and have identical neighborhoods, because all adjacencies are given by the bilinear form. The remaining possibilities are exactly a paw and a bull with the stated independent-set blow-ups.
+\end{proof}
+\section{Reducing the integer sizes}\label{sec:tripsizes}
+For any of these blow-ups of a base $F$, let $W$ be the diagonal matrix of positive class sizes. The spectrum of the blow-up consists of the spectrum of $W^{1/2}A(F)W^{1/2}$ and additional zeros: use the orthonormal vectors constant on each class and the subspace of vectors summing to zero in every class. The quotient is similar to $A(F)W$, and has integer characteristic polynomial. After removing its zero roots, direct determinant expansion gives
+\begin{align}
+ t_{a,b,c}(X)&=X^3-(ab+ac+bc)X-2abc,\\
+ p_{a,b,c,d}(X)&=X^4-(ab+ac+bc+ad)X^2-2abcX+abcd,\\
+ b_{a,b,c,d,e}(X)&=X^4-(ab+ac+bc+ad+be)X^2-2abcX\notag\\
+ &\hspace{2cm}+ab(cd+ce+de).
+\end{align}
+Each has all roots real, with no zero root for positive sizes. The triangle has one positive and two negative roots. The paw and bull quotients have two positive and two negative nonzero roots: this follows from the inertia of the paw matrix (positive determinant and an indefinite spectrum with zero trace), the bull's rank four (its unweighted characteristic polynomial is $X(X^4-5X^2-2X+3)$), and congruence by $W^{1/2}$, or from interlacing with the paw and rank four. The target vector for distance calculations can therefore be reduced to $(2n,-n,-n)$ for the triangle or $(2n,0,-n,-n)$ for the other two.
+\begin{lemma}[Tripartite exclusion]\label{tri:lem:tri}
+If $n\geq5$, no complete tripartite graph different from $\Kn$ has either distance at most the corresponding distance of $\Hn$.
+\end{lemma}
+\begin{proof}
+Such a competitor is close. Order its sizes $a\leq b\leq c$. Its symmetric quotient is $uu^T-\diag(a,b,c)$ with $u=(\sqrt a,\sqrt b,\sqrt c)^T$. Rank-one interlacing puts $-b$ between its two negative eigenvalues, which by Lemma \ref{tri:lem:dev} lie in $(-n-2/3,-n+2/3)$. Hence $b=n$, so $a=n-k$, $c=n+k$ for an integer $k\geq1$. Set $x=2n-\lambda_1$. The clique bound gives $x\geq0$; the characteristic polynomial equation yields
+\[
+ k^2=\frac{x(3n-x)^2}{4n-x},\qquad D_2=6nx-2k^2.
+\]
+Thus $x>0$ and $x<2n$ (the largest eigenvalue is positive).
+\[
+ \frac{D_2}{k^2}=\frac{2(3n^2+3nx-x^2)}{(3n-x)^2}\geq\frac23.
+\]
+Indeed, the difference of the numerator of the ratio and $(2/3)(3n-x)^2$ equals $(2/3)x(15n-4x)>0$. Hence $D_2\geq 2k^2/3\geq2/3>7/12>D_2(\Hn)$ by Lemma \ref{tri:lem:upper}. For any zero-sum deviations, $D_2\leq 2(D_1/2)^2$ (bound each sign's sum of squares by the square of its sum). Hence $D_1\geq2/\sqrt3>17/15>D_1(\Hn)$. Both alternatives are contradictions.
+\end{proof}
+\begin{lemma}[One pendant vertex]\label{tri:lem:leaf}
+For $n\geq7$, any close paw or bull blow-up is a paw $P(a,b,c,1)$.
+\end{lemma}
+\begin{proof}
+Let $m$ be the edge count and $\mu$ the target spectrum. The second moment gives
+\[
+ m=3n^2+\langle\mu,\delta\rangle+\tfrac12D_2.
+\]
+If $D_2<T_2$, then $|\langle\mu,\delta\rangle|\leq n\sqrt{6T_2}<2n$. If $D_1<T_1$, the zero sum allows subtraction of the constant $n/2$ from all entries of $\mu$, giving $|\langle\mu,\delta\rangle|\leq(3n/2)D_1<2n$. Hence $m>3n^2-2n$ in either case. Removing any one triangle class, of size $a$ say, leaves a bipartite graph. The edges remaining number at most $(3n-a)^2/4$, and edges incident to the class number at most $a(3n-a)$. Therefore
+\[
+ m\leq3n^2-\tfrac34(a-n)^2,\qquad (a-n)^2<8n/3.
+\]
+The same bound holds for $b,c$. For integer $n\geq7$ these sizes are at least three (since $n-\sqrt{8n/3}>2$). A bull thus contains $B(3,3,3,1,1)$, and a paw with $d\geq2$ contains $P(3,3,3,2)$. Their nonzero characteristic polynomials are $X^4-33X^2-54X+63$ and $X^4-33X^2-54X+54$. Exact root counts at $2/3$ are at least two in both cases, violating Lemma \ref{tri:lem:dev} by interlacing. Only one pendant vertex remains.
+\end{proof}
+\begin{lemma}[Bounded offsets]\label{tri:lem:offset}
+For $n\geq30$, any close paw $P(a,b,c,1)$ has
+\[
+ (a,b,c)=(n+\alpha,n+\beta,n+\gamma),\quad
+ -9\leq\alpha,\beta,\gamma\leq4,\quad \alpha+\beta+\gamma=-1.
+\]
+\end{lemma}
+\begin{proof}
+Write the sorted triangle sizes as $u\leq v\leq w=n+k$. Since their sum is $3n-1$, $k\geq0$, and Lemma \ref{tri:lem:leaf}'s edge argument gives $k<\sqrt{8n/3}\leq n/2$. Also $v\geq n-(k+1)/2$. The induced $K_{v,w}$ gives $\lambda_{3n}(G)\leq-\sqrt{vw}$ by interlacing; hence $vw<(n+2/3)^2$. But
+\[
+ vw\geq n^2+\tfrac n2(k-1)-\tfrac12k(k+1).
+\]
+For $5\leq k\leq n/2$, this concave quadratic has its minimum at an endpoint. The excess over $n^2$ at the endpoints is respectively $2n-15$ and $n^2/8-3n/4$, both strictly larger than $4n/3+4/9$ for $n\geq30$. Contradiction. Thus $k\leq4$, and the sum constraint gives every offset at least $-9$.
+\end{proof}
+\section{Exact tripartite comparisons}\label{sec:tripcompare}
+\begin{lemma}[Finite comparisons]\label{tri:lem:small}
+For $3\leq n\leq29$, the candidates left by Lemmas \ref{tri:lem:class}, \ref{tri:lem:tri}, and \ref{tri:lem:leaf}, other than the balanced triangle and $P(n-1,n,n,1)$, have both distances strictly greater than those of $\Hn$.
+\end{lemma}
+\begin{proof}
+The finite certificate described in Section~\ref{tri:sec:cert} enumerates every positive composition of $3n$ into four parts for the paw (only $d=1$ for $n\geq7$), into five parts for the bull when $n<7$, and into three parts for the triangle when $n<5$. It removes symmetry-equivalent parameter choices and the two exceptional graphs. For each candidate and both distances it certifies a rational lower bound strictly above a rational upper bound for $\Hn$. A total of 20,439 comparisons of parameter tuples are made; the table gives the counts by order parameter.
+\begin{center}\small
+\begin{tabular}{r r@{\qquad}r r@{\qquad}r r}\toprule
+$n$ & Count &$n$ & Count &$n$ & Count\\\midrule
+3&77&12&288&21&929\\
+4&275&13&341&22&1023\\
+5&713&14&399&23&1121\\
+6&1575&15&461&24&1224\\
+7&89&16&528&25&1331\\
+8&120&17&599&26&1443\\
+9&155&18&675&27&1559\\
+10&195&19&755&28&1680\\
+11&239&20&840&29&1805\\\bottomrule
+\end{tabular}
+\end{center}
+The smallest certified lower-minus-upper margins over all 20,439 comparisons are $103/1000$ for $D_1$ and $146343/10^6$ for $D_2$, both at $n=3$ for $K_{2,3,4}$. The full per-$n$ minima are recorded in Appendix \ref{tri:app:margins}. These are rigorous lower bounds on the gaps, not numerical estimates of the actual gaps; the grid width $1/1000$ therefore suffices. The code and arithmetic rules needed to reproduce the strict inequalities are supplied in the supplement.
+\end{proof}
+\begin{lemma}[Uniform comparisons]\label{tri:lem:large}
+For $n\geq30$, no close paw with bounded offsets from Lemma \ref{tri:lem:offset} is different from $\Hn$.
+\end{lemma}
+\begin{proof}
+By symmetry take $\beta\leq\gamma$. Exclude $(-1,0,0)$ and enumerate the remaining triples with sum $-1$ and entries in $[-9,4]$. There are 55. For each triple, substitute $a=n+\alpha,b=n+\beta,c=n+\gamma,d=1$ in $p_{a,b,c,d}$. As described in Section~\ref{tri:sec:cert}, signs of coefficients of the shifted polynomial certify root-count inequalities simultaneously for every $n\geq30$. For 52 triples the certificate proves a deviation of magnitude at least $2/3$, contradicting Lemma \ref{tri:lem:dev}. The remaining triples are
+\[
+ (-2,0,1),\quad(-1,-1,1),\quad(0,-1,0).
+\]
+For each, in ascending eigenvalue order relative to $(-n,-n,0,2n)$, the same calculation gives respective absolute deviations at least $(1/2,1/2,2/5,1/2)$. Thus $D_1\geq19/10>T_1$ and $D_2\geq91/100>T_2$. This is incompatible with closeness. The 55-row certificate table in Appendix \ref{tri:app:uniform} records explicit root-count witnesses for every offset triple; the accompanying JSON also contains the exact expanded coefficient polynomials.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{tri:thm:main}]
+Suppose $G\not\cong\Kn$ and $D_p(G)\leq D_p(\Hn)$ for one of the two values of $p$. Lemma \ref{tri:lem:upper} implies closeness. Lemma \ref{tri:lem:class} restricts its structure; Lemmas \ref{tri:lem:tri}--\ref{tri:lem:offset} restrict its sizes. Lemma \ref{tri:lem:small} handles $n\leq29$, and Lemma \ref{tri:lem:large} handles $n\geq30$. The only surviving graph is $P(n-1,n,n,1)\cong\Hn$. The graph $\Hn$ itself is admissible, having rank four rather than three. This proves both minimization and the stated equality condition.
+\end{proof}
+\begin{corollary}
+With $x=2n-r_n$ and $y=s_n$ from \eqref{tri:eq:cubic}, one has
+\[
+ \cs_1(\Kn)=2x,\qquad \cs_2(\Kn)=2(x^2-xy+y^2).
+\]
+In particular $\cs_1(\Kn)\to1$ and $\cs_2(\Kn)\to1/2$ as $n\to\infty$.
+\end{corollary}
+\begin{proof}Combine Theorem \ref{tri:thm:main} and Lemma \ref{tri:lem:upper}. The bounds on $x,y$ there, including $x>y$, squeeze both to $1/2$.\end{proof}
+\section{Arithmetic certificates and reproducibility}\label{tri:sec:cert}
+We describe the exact algorithms in \texttt{verify.py} and \texttt{verify\_sharp.py}. The only external computational dependency is SymPy for exact characteristic polynomials and symbolic coefficient expansion. No floating-point eigensolver is used. Both programs must be run with Python assertions enabled.
+\subsection{Counting roots by signs}
+For a nonzero real polynomial $P$ with only real roots, let $V(P)$ count sign variations in its coefficient list after zero entries have been removed. Descartes' rule of signs implies that the number of positive roots (with multiplicities) is at most $V(P)$, and the number of negative roots is at most $V(P(-X))$. If $d$ and $m$ are the degree and the multiplicity of zero, respectively, then $V(P)+V(P(-X))\leq d-m$: between successive nonzero coefficient exponents with gap $g$, the two sign changes sum to one for odd $g$, or to zero or two for even $g$, always at most $g$. Summation proves the bound. Real-rootedness implies the total number of positive and negative roots is $d-m$, so both Descartes bounds are equalities.
+
+For $P(X)=\sum_{j=0}^d c_jX^j$ and rational threshold $h/D$ with $D>0$, the coefficient of $X^i$ in $D^dP((X+h)/D)$ is the integer
+\[
+ \sum_{j=i}^d c_j\binom ji h^{j-i}D^{d-j}.
+\]
+Its sign variation count equals the number of roots strictly greater than $h/D$. In particular this procedure handles roots exactly on a threshold, multiple roots, and zero roots. In the two scripts the coefficient list is stored in descending degree order, and the shifted list may be read in either direction without changing the variation count.
+\subsection{Root intervals and distance bounds}
+For the $j$th largest root, start with integers $l=-MD-1$, $u=MD+1$, where all roots lie in $[-M,M]$. A bound $M$ is supplied by the order of the original graph (using the maximum degree bound on the spectral radius). While $u-l>1$, set $h=\lfloor(l+u)/2\rfloor$. If at least $j$ roots exceed $h/D$, replace $l$ by $h$; otherwise replace $u$ by $h$. The invariant is $l/D<\lambda_j\leq u/D$. In the scripts $D=1000$. Subtracting the target eigenvalue yields a rational interval for the deviation. The minimum and maximum absolute values on its closure give rigorous lower and upper bounds for each term; their sums and sums of squares give bounds for both distances. The same procedure with $P$ and $(-1)^dP(-X)$ supplies the positive and negative tail estimates in Sections~\ref{sec:sharp}--\ref{sec:triprank}.
+\subsection{Enumeration of small graphs}
+To enumerate graphs up to isomorphism on $m$ vertices, start with the empty graph on zero vertices. For each representative on $m-1$ vertices, adjoin one vertex with all $2^{m-1}$ possible neighborhoods. Record a labeled adjacency bit mask for each candidate; if it has not been marked, retain it and mark every permuted mask by looping through all $m!$ vertex permutations. By induction this produces every isomorphism class exactly once: removing a vertex from any graph leaves an earlier representative up to relabeling, and orbit marking eliminates precisely the duplicates. The determinants are the signed constant coefficients of the characteristic polynomials. Retain only nonsingular graphs for the rank-gap checks. The same root count verifies the fixed forbidden patterns of Lemmas \ref{tri:lem:class} and \ref{tri:lem:leaf}; the paw adjacency patterns are enumerated directly as binary vectors and tested against $M^{-1}$.
+\subsection{Uniform certificate for the infinite range}
+Here is the finite decision procedure underlying Lemma \ref{tri:lem:large}. Write $n=30+t$, $t\geq0$. For a threshold $q(n)$ that is a target eigenvalue plus or minus a rational constant, expand each coefficient of $p_{a,b,c,1}(X+q(n))$ as a polynomial in $t$. A coefficient polynomial is certified positive if all its coefficients are nonnegative and its constant coefficient is positive; similarly for negative, and the zero polynomial is recognized exactly. If any coefficient has no sign certificate, the attempt is discarded. When all signs are certified, their variations give a uniform root count for all $t\geq0$.
+
+For the $(j+1)$st smallest root ($j=0,1,2,3$) and corresponding entry $z_j$ of the target tuple $(-n,-n,0,2n)$, the code tries $q=z_j-\eta$ and $q=z_j+\eta$. If at most $3-j$ roots exceed the lower threshold, the root is at most $z_j-\eta$; if at least $4-j$ roots exceed the upper threshold, it exceeds $z_j+\eta$. Either condition certifies magnitude at least $\eta$. First try $\eta=2/3$ on each root, and discard the triple if a witness exists. On the remaining triples, try in descending order $3/5,1/2,2/5,3/10,1/5,1/10$ and use the first witnessed magnitude for each root (or zero if none). This gives the exact lower bounds in Lemma \ref{tri:lem:large}. This is a symbolic test of polynomial coefficients, not an extrapolation from finitely many numerical values of $n$.
+\subsection{Execution and formalization status}
+The source bundle contains the two exact Python programs, the optional template sanity-check script, execution logs, per-order margins, and uniform and rank certificates. Run with assertions enabled (do not use \texttt{python -O}):
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python verify.py
+python verify_sharp.py
+python check_new_results.py
+python check_joint.py
+\end{verbatim}
+The tripartite verifier was rerun successfully for v0.5, with final message \texttt{ALL CERTIFICATES PASSED}. The rank-gap verifier was rerun through orders five and six, but the full order-seven enumeration exceeded the execution limit; its complete successful v0.4 log is retained as \texttt{verify\_sharp.log}, and the partial v0.5 output is separately labelled. The new symbolic checks were rerun successfully. The separate \texttt{check\_new\_results.py} script checks the new symbolic expansions, inequalities, and exact finite counterexamples. The additional script \texttt{check\_joint.py} checks the 19 analytic root branches, the new quotients and the edge-addition versus deletion coefficients by exact symbolic arithmetic. These checks supplement, but do not replace, the proofs of stability, classification or uniform analyticity. The manifest records file-level SHA-256 digests. The source bundle contains the exact scripts, logs and certificate tables; the public preprint record is \href{https://hexagonmath.org/2612.01334v1}{hexagon:2612.01334v1}. A permanent public URL for the updated code bundle has not yet been established.
+
+The preceding published v0.3 manuscript reports a companion \texttt{Unified}\allowbreak\texttt{Spectral}\allowbreak\texttt{Rigidity}\allowbreak\texttt{Lean} (v0.3) (Lean 4.19.0, mathlib v4.19.0), including structural, limiting, optimization, tripartite and even-lattice statements. It reports compiled finite checking (\texttt{Lean.ofReduceBool}) for the tripartite part, and standard axioms for the general theorem and parity proof. That companion and its build/axiom logs were not available for fresh inspection in preparing this revision; these statements describe the previous manuscript's reported status, not a new audit. The new second-nearest theorem, sharp separation, growing-part estimates, dimension-independent stability, six-family reduction and joint transition have not been formalized in Lean. The rank-five/six gaps and full quantitative spectral comparison are not claimed as covered by the earlier Lean companion.
+
+\section{Certified finite margins}\label{tri:app:margins}
+Let $U_p(n)$ be the rational upper bound on $D_p(\Hn)$ from the interval algorithm, and $\ell_p(n,F)$ the corresponding lower bound for a candidate $F$. Each column below gives $\min_F(\ell_p(n,F)-U_p(n))$, with the positive values scaled by the indicated powers of ten. All 20,439 tuples and both distances are included.
+\input{finite_table.tex}
+\section{Uniform root-count certificates}\label{tri:app:uniform}
+For the offsets $(\alpha,\beta,\gamma)$, denote by $z_j$ the $j$th entry of $(-n,-n,0,2n)$, now with $j=1,2,3,4$. A witness $(j,s,\eta,c,S)$ means that the signs of the coefficients of $p(X+z_j+s\eta)$, in ascending order, are the string $S$ for all $n\geq30$, and the sign variation count is $c$. The sign $s=-$ certifies a lower-side deviation when $c\leq4-j$; $s=+$ certifies an upper-side deviation when $c\geq5-j$. Each single witness has $\eta=2/3$; the three joint rows list four witnesses, with $\eta$ values $(1/2,1/2,2/5,1/2)$ respectively. Thus the witnesses are sufficient to exclude every row. As an illustration, the first row has $q=-n-2/3$ and sign string \texttt{--+-+}. Expansion after substituting $n=30+t$ proves the sign of each coefficient. All expanded coefficient lists are provided in \texttt{uniform\_certificates.json}.
+\input{uniform_table.tex}
+\begin{thebibliography}{16}
+\bibitem{ajo} A. Abdollahi, S. Janbaz and M. R. Oboudi, Distance between spectra of graphs, \emph{Linear Algebra Appl.} \textbf{466} (2015), 401--408.
+\bibitem{az} A. Abdollahi and N. Zakeri, Cospectrality of multipartite graphs, \emph{Ars Math. Contemp.} \textbf{22} (2022), P1.06. \href{https://doi.org/10.26493/1855-3974.2332.749}{doi:10.26493/1855-3974.2332.749}.
+\bibitem{bcr} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
+\bibitem{js} I. M. Jovanovi\'c and Z. Stani\'c, Spectral distances of graphs, \emph{Linear Algebra Appl.} \textbf{436} (2012), 1425--1435.
+\bibitem{jss2} I. M. Jovanovi\'c, J. Sedlar and R. \v{S}krekovski, Disproving two conjectures on the cospectrality of complete tripartite graphs, \href{https://arxiv.org/abs/2610.18636v2}{arXiv:2610.18636v2}, 2 November 2026.
+\bibitem{jss3} I. M. Jovanovi\'c, J. Sedlar and R. \v{S}krekovski, Disproving two conjectures on the cospectrality of complete tripartite graphs, \href{https://arxiv.org/abs/2610.18636v3}{arXiv:2610.18636v3}, 25 November 2026.
+\bibitem{cp} I. M. Jovanovi\'c, J. Sedlar and R. \v{S}krekovski, The Manhattan cospectrality of the cocktail party graph, \href{https://arxiv.org/abs/2611.26650}{arXiv:2611.26650}, 2026.
+\bibitem{fang} Y. Fang, The nearest spectral neighbours of balanced complete tripartite graphs, Zenodo preprint v1, 24 November 2026. \href{https://doi.org/10.5281/zenodo.24489099}{doi:10.5281/zenodo.24489099}.
+\bibitem{daksh} codebydaksh, \emph{Tripartite spectral distance: Problem 21 and Conjecture 20}, public repository of candidate proofs and exact verifiers, \url{https://github.com/codebydaksh/tripartite-spectral-distance}, accessed 13 December 2026.
+\bibitem{kl} A. Kotlov and L. Lov\'asz, The rank and size of graphs, \emph{J. Graph Theory} \textbf{23} (1996), 185--189.
+\bibitem{smith} J. H. Smith, Some properties of the spectrum of a graph, in \emph{Combinatorial Structures and Their Applications}, Gordon and Breach, 1970, pp. 403--406.
+\bibitem{CHY} G. J. Chang, L.-H. Huang and H.-G. Yeh, A characterization of graphs with rank 4, \emph{Linear Algebra Appl.} \textbf{434} (2011), 1793--1798.
+\bibitem{PR} R. A. Brualdi, L. Deaett, D. D. Olesky and P. van den Driessche, The principal rank characteristic sequence of a real symmetric matrix, \emph{Linear Algebra Appl.} \textbf{436} (2012), 2137--2155, \href{https://www.sciencedirect.com/science/article/pii/S0024379511007567}{article record}.
+\bibitem{Wilf} H. S. Wilf, Spectral bounds for the clique and independence numbers of graphs, \emph{J. Combin. Theory Ser. B} \textbf{40} (1986), 113--117, \href{https://doi.org/10.1016/0095-8956(86)90069-9}{doi:10.1016/0095-8956(86)90069-9}.
+\bibitem{MS} T. S. Motzkin and E. G. Straus, Maxima for graphs and a new proof of a theorem of Tur\'an, \emph{Canad. J. Math.} \textbf{17} (1965), 533--540.
+\end{thebibliography}
+\end{document}
